@@ -79,12 +79,12 @@ export default function DesignSystem() {
 
         <Section title="Dãy màu" note="Mỗi họ màu từ nhạt đến đậm, đọc thẳng từ tokens.css. ☀ = bước dùng ở chế độ sáng, ☾ = ở chế độ tối. Chạm một ô để xem biến nào dùng nó.">
           <h3 className="ramp-group">Info — màu giao diện</h3>
-          <p className="ds-muted ramp-group__note">Nền, chữ, viền, brand và màu mang ý nghĩa (thành công, nguy hiểm, cảnh báo, nhãn danh mục).</p>
+          <p className="ds-muted ramp-group__note">Nền, chữ, viền, brand và màu mang ý nghĩa (thành công, lỗi, cảnh báo, thông tin). Mỗi dãy là một họ màu.</p>
           {RAMPS.info.map((r) => (
             <RampRow key={r.name} ramp={r} />
           ))}
           <h3 className="ramp-group">Data — màu dữ liệu</h3>
-          <p className="ds-muted ramp-group__note">Biểu đồ, nợ, nhóm chi tiêu, tài sản, bill, tag — chia theo sắc màu.</p>
+          <p className="ds-muted ramp-group__note">Biểu đồ, nợ, nhóm chi tiêu, tài sản, bill, tag, nhãn danh mục — chia theo họ màu.</p>
           {RAMPS.data.map((r) => (
             <RampRow key={r.name} ramp={r} />
           ))}

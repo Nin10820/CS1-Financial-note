@@ -2,7 +2,7 @@ import tokensCss from "../styles/tokens.css?raw"
 
 /*
  * The colour ramps behind the tokens, read straight from styles/tokens.css, in two groups:
- * - Info: the interface — brand, neutrals, success / danger / warning, category labels.
+ * - Info: the interface — brand, secondary, neutrals, success / error / warning / info, one family each.
  * - Data: charts and categories — debt, spend kinds, assets, bills, tags… grouped by palette family.
  * Each step says which tokens use it in light (☀) and dark (☾); a token no screen uses is flagged.
  */
@@ -11,15 +11,16 @@ export type Step = { hex: string; light: string[]; dark: string[]; unused: strin
 export type Ramp = { name: string; steps: Step[] }
 
 const INFO: { name: string; match: RegExp }[] = [
-  { name: "Brand · Green", match: /^(brand-\d+|action)$/ },
-  { name: "Neutral · Grey", match: /^(grey-\d+|bg-\d|bg-white|bg-dark|bd-\d|text-900|text-700|text-disabled|canvas|card|segment-on|keypad-\w+)$/ },
+  { name: "Brand", match: /^(brand-\d+|action)$/ },
+  { name: "Secondary · Peach", match: /^secondary-\d+$/ },
+  { name: "Neutral", match: /^(grey-\d+|bg-\d|bg-white|bg-dark|bd-\d|text-900|text-700|text-disabled|canvas|card|segment-on|keypad-\w+)$/ },
   { name: "Success", match: /^success$/ },
-  { name: "Danger · Red", match: /^(today-red|danger|danger-soft|text-error|flow-out)$/ },
-  { name: "Warning · Amber", match: /^warn-\w+$/ },
-  { name: "Info · Blue", match: /^info(-\w+)?$/ },
-  { name: "Category labels", match: /^(category-\w+|secondary-\d+|received-soft|blue-\d+)$/ },
+  { name: "Error", match: /^(today-red|danger|danger-soft|text-error)$/ },
+  { name: "Warning", match: /^warn-\w+$/ },
+  { name: "Info", match: /^info(-\w+)?$/ },
 ]
-const DATA = /^(chart|debt|kind|need|asset|bill|tag|life|self|loan)-/
+// Category labels and money-out sit with the data colours, in their own palette family.
+const DATA = /^(chart|debt|kind|need|asset|bill|tag|life|self|loan|category|received|blue|flow)-/
 /** Tokens set up ahead of the screens that will use them: shown as normal swatches. */
 const READY = /^info(-\w+)?$/
 
