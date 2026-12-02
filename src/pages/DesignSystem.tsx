@@ -3,6 +3,8 @@ import { Amount, Button, ChatBubble, IconButton, LogoMark, MonthCard, Switch } f
 import { AddingLead, AmountPad, AssetTile, HistoryLink, JoinedCard, Legend, ListCard, ListRow, Pie, PieCard, QuickPickCard, Segmented, StatCard, TickMark, Tile } from "../components/kit"
 import { Icon } from "../components/Icon"
 import { applyAppearance } from "../lib/theme"
+import { ramps, type Ramp } from "./ramps"
+import tokensCss from "../styles/tokens.css?raw"
 import "./design-system.css"
 
 /*
@@ -72,6 +74,19 @@ export default function DesignSystem() {
         <Section title="Màu" note="Mỗi màu là một biến trong tokens.css, có bản sáng và bản tối.">
           {COLOURS.map((g) => (
             <Swatches key={g.group} title={g.group} items={g.items} />
+          ))}
+        </Section>
+
+        <Section title="Dãy màu" note="Mỗi họ màu từ nhạt đến đậm, đọc thẳng từ tokens.css. ☀ = bước dùng ở chế độ sáng, ☾ = ở chế độ tối. Chạm một ô để xem biến nào dùng nó.">
+          <h3 className="ramp-group">Info — màu giao diện</h3>
+          <p className="ds-muted ramp-group__note">Nền, chữ, viền, brand và màu mang ý nghĩa (thành công, nguy hiểm, cảnh báo, nhãn danh mục).</p>
+          {RAMPS.info.map((r) => (
+            <RampRow key={r.name} ramp={r} />
+          ))}
+          <h3 className="ramp-group">Data — màu dữ liệu</h3>
+          <p className="ds-muted ramp-group__note">Biểu đồ, nợ, nhóm chi tiêu, tài sản, bill, tag — chia theo sắc màu.</p>
+          {RAMPS.data.map((r) => (
+            <RampRow key={r.name} ramp={r} />
           ))}
         </Section>
 
@@ -244,6 +259,73 @@ function Section({ title, note, children }: { title: string; note?: string; chil
       </div>
       <div className="ds-section__body">{children}</div>
     </section>
+  )
+}
+
+/** Every token name a screen, component or logic file refers to (tokens.css itself doesn't count). */
+function usedTokens() {
+  const files = import.meta.glob<string>(["../**/*.{ts,tsx,css}", "!../styles/tokens.css", "!./**"], { eager: true, query: "?raw", import: "default" })
+  const used = new Set<string>()
+  const prefixes: string[] = []
+  for (const src of Object.values(files)) {
+    for (const m of src.matchAll(/var\(--([\w-]+?)(\)|,|-\$\{)/g)) {
+      if (m[2] === "-${") prefixes.push(m[1] + "-")
+      else used.add(m[1])
+    }
+  }
+  // Names built in code ("var(--debt-${n})") count for every token with that start.
+  const all = [...tokensCss.matchAll(/--([\w-]+):/g)].map((m) => m[1])
+  for (const p of prefixes) for (const n of all) if (n.startsWith(p)) used.add(n)
+  return used
+}
+
+const RAMPS = ramps(usedTokens())
+
+/** Every token on this step is one no screen refers to. */
+const idle = (s: Ramp["steps"][number]) => new Set([...s.light, ...s.dark]).size === s.unused.length
+
+/** "Brand · Green  ☀ 6 ☾ 8", then the steps pale → deep with ☀ / ☾ under each one in use. */
+function RampRow({ ramp }: { ramp: Ramp }) {
+  const [open, setOpen] = useState<string | null>(null)
+  const lightSteps = ramp.steps.filter((s) => s.light.length).length
+  const darkSteps = ramp.steps.filter((s) => s.dark.length).length
+  const picked = ramp.steps.find((s) => s.hex === open)
+  return (
+    <div className="ramp">
+      <div className="ramp__head">
+        <b>{ramp.name}</b>
+        <span className="ramp__count">
+          ☀ {lightSteps} <span>☾ {darkSteps}</span>
+        </span>
+      </div>
+      <div className="ramp__box">
+        {ramp.steps.map((s) => (
+          <button
+            key={s.hex}
+            type="button"
+            className={`ramp__step${open === s.hex ? " is-on" : ""}${idle(s) ? " is-unused" : ""}`}
+            onClick={() => setOpen(open === s.hex ? null : s.hex)}
+            title={[s.light.length ? `☀ ${s.light.join(", ")}` : "", s.dark.length ? `☾ ${s.dark.join(", ")}` : ""].filter(Boolean).join("\n")}
+          >
+            <span className="ramp__chip" style={{ background: s.hex }} />
+            <code>{s.hex.slice(1).toUpperCase()}</code>
+            <span className="ramp__modes" aria-label={`${s.light.length ? "used in light" : ""} ${s.dark.length ? "used in dark" : ""}`}>
+              {s.light.length > 0 && <span>☀</span>}
+              {s.dark.length > 0 && <span>☾</span>}
+            </span>
+            {idle(s) && <small className="ramp__idle">not used</small>}
+          </button>
+        ))}
+      </div>
+      {picked && (
+        <p className="ramp__who">
+          <b>#{picked.hex.slice(1).toUpperCase()}</b>
+          {picked.light.length > 0 && <span> · ☀ {picked.light.map((n) => `--${n}`).join(", ")}</span>}
+          {picked.dark.length > 0 && <span> · ☾ {picked.dark.map((n) => `--${n}`).join(", ")}</span>}
+          {picked.unused.length > 0 && <span className="ramp__idle"> · no screen uses {picked.unused.map((n) => `--${n}`).join(", ")}</span>}
+        </p>
+      )}
+    </div>
   )
 }
 

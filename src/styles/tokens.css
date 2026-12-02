@@ -58,12 +58,8 @@
   --secondary-300: #e5b28c; /* confirm card border */
   --secondary-500: #c85a34; /* outgoing arrow */
 
-  /* Accents used by Due */
+  /* Accent used by Due (the transport label). Teal, lime and blue-700 were dropped: no screen used them. */
   --blue-100: #dff2ff;
-  --blue-700: #0085ca;
-  --teal-200: #ccfbef;
-  --teal-500: #15b79e;
-  --lime-500: #669f2a;
 
   /* Opacity helpers */
   --white-8: rgb(255 255 255 / 8%);
@@ -350,10 +346,6 @@
   --secondary-300: #8a5636;
   --secondary-500: #e5875f;
   --blue-100: #0b2c40;
-  --blue-700: #4fb8f0;
-  --teal-200: #0e3b33;
-  --teal-500: #2ed3b7;
-  --lime-500: #85c443;
   --canvas: #0c1019;
   --segment-on: #364152;
   --keypad-tray: #272a32;
