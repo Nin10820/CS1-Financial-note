@@ -122,7 +122,7 @@ struct CategoryLabel: View {
 
     var body: some View {
         Text(category.rawValue)
-            .font(AppFont.main(12, .medium, relativeTo: .caption))
+            .font(AppFont.table(12, .medium))
             .foregroundStyle(Tokens.category(category))
     }
 }
@@ -152,8 +152,10 @@ struct EntryRow: View {
             FlowTile(flow: entry.flow)
             HStack(spacing: 6) {
                 VStack(alignment: .leading, spacing: 2) {
+                    // Same type as every other list row (Due, Finance): name 15 semibold,
+                    // small line 12, amount Bricolage 16 semibold with the đ joined on.
                     Text(entry.title)
-                        .font(AppFont.body(.medium))
+                        .font(AppFont.table(15, .semibold))
                         .foregroundStyle(Tokens.text900)
                         .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
                         .multilineTextAlignment(.leading)
@@ -161,7 +163,7 @@ struct EntryRow: View {
                         CategoryLabel(category: entry.category)
                         Circle().fill(Tokens.grey300).frame(width: 4, height: 4).accessibilityHidden(true)
                         Text(entry.createdAt.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).second(.twoDigits)))
-                            .font(AppFont.capture())
+                            .font(AppFont.table(12))
                             .foregroundStyle(Tokens.grey400)
                             .monospacedDigit()
                     }
@@ -181,16 +183,11 @@ struct EntryRow: View {
     }
 
     private var amount: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 2) {
-            Text(hidden ? "••••••" : Money.format(entry.amount))
-                .font(AppFont.heading(14, .medium, relativeTo: .body))
-                .foregroundStyle(entry.flow == .in ? Tokens.brand600 : Tokens.text700)
-                .monospacedDigit()
-            Text("đ")
-                .font(AppFont.heading(14, .regular, relativeTo: .body))
-                .foregroundStyle(Tokens.grey400)
-        }
-        .accessibilityElement(children: .ignore)
+        Text(hidden ? "•••" : Money.format(entry.amount) + "đ")
+            .font(AppFont.heading(16, .semibold))
+            .foregroundStyle(entry.flow == .in ? Tokens.brand600 : Tokens.text900)
+            .monospacedDigit()
+            .accessibilityElement(children: .ignore)
         .accessibilityLabel(hidden ? "Hidden amount" : "\(entry.flow == .in ? "in " : "")\(Money.format(entry.amount)) dong")
     }
 }

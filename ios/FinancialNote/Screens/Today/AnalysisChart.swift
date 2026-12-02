@@ -247,6 +247,8 @@ struct AnalysisBarChart: View {
                     // Which pairs are in view (a sliver counts), so the scale fits what you see.
                     .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.x } action: { _, x in
                         let step = group + gap
+                        // Mid-switch (W → M) the bars can be 0 wide: x / 0 is NaN and Int(NaN) traps.
+                        guard step > 0, x.isFinite, room.isFinite else { return }
                         let first = max(0, Int((x + gap) / step))
                         let last = min(bars.count - 1, Int((x + room - 1) / step))
                         guard first <= last, window != first...last else { return }

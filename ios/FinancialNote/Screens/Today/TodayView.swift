@@ -126,7 +126,9 @@ struct TodayView: View {
         case .month: Month.of(app.day) == Month.of(app.today)
         case .year: app.day.prefix(4) == app.today.prefix(4)
         }
-        return HStack(alignment: .center, spacing: Space.s8) {
+        // Built like Due's header (first-baseline row, at least 44 tall) so the big date sits at the
+        // same height on both tabs and doesn't shift when you switch; "Daily" sits on the date's line.
+        return HStack(alignment: .firstTextBaseline, spacing: Space.s8) {
             Button {
                 picking = true
             } label: {
@@ -165,11 +167,13 @@ struct TodayView: View {
                 }
                 .font(AppFont.capture(.medium))
                 .foregroundStyle(Tokens.text700)
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
+                .frame(minWidth: 44)
+                // A 44pt tap target without changing where the text sits on the line.
+                .contentShape(.rect.inset(by: -12))
             }
             .accessibilityLabel("Show \(app.range.label)")
         }
+        .frame(minHeight: 44)
     }
 
     private func card(_ list: [Entry]) -> some View {
