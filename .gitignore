@@ -4,3 +4,6 @@ dist
 .DS_Store
 
 .vercel
+
+# Raw Simulator recordings (large); the trimmed clips beside them are kept
+docs/case-study-videos/raw/
