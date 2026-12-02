@@ -153,7 +153,7 @@ struct BillDetailSheet: View {
         .padding(.top, Space.s12)
         .padding(.bottom, Space.s8)
         .background(Tokens.bgWhite, in: .rect(cornerRadius: Corner.c16))
-        .overlay(RoundedRectangle(cornerRadius: Corner.c16).strokeBorder(Color(hex: 0x0D121C).opacity(0.12), lineWidth: 0.5))
+        .overlay(RoundedRectangle(cornerRadius: Corner.c16).strokeBorder(Color(hex: Palette.neutral950).opacity(0.12), lineWidth: 0.5))
     }
 
     /// One fact: label on the left; on the right green text, or a small grey chip.
@@ -200,7 +200,7 @@ struct BillDetailSheet: View {
         .padding(.horizontal, Space.s12)
         .padding(.vertical, 2)
         .background(Tokens.bgWhite, in: .rect(cornerRadius: Corner.c16))
-        .overlay(RoundedRectangle(cornerRadius: Corner.c16).strokeBorder(Color(hex: 0x0D121C).opacity(0.08), lineWidth: 0.5))
+        .overlay(RoundedRectangle(cornerRadius: Corner.c16).strokeBorder(Color(hex: Palette.neutral950).opacity(0.08), lineWidth: 0.5))
     }
 
     @ViewBuilder

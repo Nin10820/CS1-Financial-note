@@ -14,7 +14,7 @@ struct AddingLead: View {
                 .foregroundStyle(chosen ? Tokens.brand600 : Tokens.grey400)
                 .padding(.horizontal, 10)
                 .frame(minHeight: 30)
-                .background(chosen ? Color(hex: 0x0D121C).opacity(0.04) : Tokens.bg4, in: .capsule)
+                .background(chosen ? Color(hex: Palette.neutral950).opacity(0.04) : Tokens.bg4, in: .capsule)
             Text("— tell us what you know:").font(AppFont.main(20, .semibold, relativeTo: .title2)).foregroundStyle(Tokens.text900)
         }
         .accessibilityElement(children: .combine)

@@ -1,65 +1,470 @@
 /*
  * Financial Note — design tokens.
- * Every value comes from the variables in the Figma file "Finance App"
- * (file Vip7fMipsI26amegfFRktQ, page "Final"). Names follow Figma: "Base/--grey/500-Main" → --grey-500.
- * Change a value in Figma first, then here. Components never hard-code colours or sizes.
+ * Two layers: primitives (--color-<family>-<step>, the palette in docs/palette) and the tokens
+ * screens use, each pointing at one step per mode. Token names follow the Figma file "Finance App"
+ * (file Vip7fMipsI26amegfFRktQ). Components never hard-code colours or sizes.
+ */
+/*
+ * Primitives: the Financial Note palette (docs/palette). Screens never use these directly:
+ * the tokens below point at them.
+ * Built from the colours the app uses today (iOS Tokens.swift / web tokens.css):
+ * those stay exact at their step; the other steps follow the shape of the Tailwind family
+ * named after "shape", interpolated in OKLCH. Half steps (150…550) are OKLCH midpoints.
  */
 :root {
+  /* Base */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  /* Neutral · neutral (shape: gray) */
+  --color-neutral-50: #f8fafc;  /* in the app now */
+  --color-neutral-100: #eef2f6;  /* in the app now */
+  --color-neutral-150: #e8edf2;
+  --color-neutral-200: #e3e8ef;  /* in the app now */
+  --color-neutral-250: #d8dee7;
+  --color-neutral-300: #cdd5df;  /* in the app now */
+  --color-neutral-350: #b3bcc8;
+  --color-neutral-400: #9aa4b2;  /* in the app now */
+  --color-neutral-450: #818c9c;
+  --color-neutral-500: #697586;  /* in the app now */
+  --color-neutral-550: #5a6575;
+  --color-neutral-600: #4b5565;  /* in the app now */
+  --color-neutral-700: #364152;  /* in the app now */
+  --color-neutral-800: #202939;  /* in the app now */
+  --color-neutral-900: #121926;  /* in the app now */
+  --color-neutral-950: #0d121c;  /* in the app now */
+  /* Brand · brand (shape: lime) */
+  --color-brand-50: #f2faeb;  /* in the app now */
+  --color-brand-100: #e2f4d3;  /* in the app now */
+  --color-brand-150: #d5efc0;
+  --color-brand-200: #c8e9ad;  /* in the app now */
+  --color-brand-250: #b6e295;
+  --color-brand-300: #a4da7c;  /* in the app now */
+  --color-brand-350: #94d168;
+  --color-brand-400: #83c853;  /* in the app now */
+  --color-brand-450: #71b842;
+  --color-brand-500: #5fa82f;  /* in the app now */
+  --color-brand-550: #55992b;
+  --color-brand-600: #4c8a26;  /* in the app now */
+  --color-brand-700: #3b6922;  /* in the app now */
+  --color-brand-800: #2c481f;  /* in the app now */
+  --color-brand-900: #14270c;  /* in the app now */
+  --color-brand-950: #061304;
+  /* Brand · peach (shape: orange) */
+  --color-peach-50: #fcf6f0;  /* in the app now */
+  --color-peach-100: #f8eadc;  /* in the app now */
+  --color-peach-150: #f3deca;
+  --color-peach-200: #efd1b8;
+  --color-peach-250: #eac2a2;
+  --color-peach-300: #e5b28c;  /* in the app now */
+  --color-peach-350: #e59d74;
+  --color-peach-400: #e5875f;  /* in the app now */
+  --color-peach-450: #d77149;
+  --color-peach-500: #c85a34;  /* in the app now */
+  --color-peach-550: #bf5733;
+  --color-peach-600: #b75432;
+  --color-peach-700: #8a5636;  /* in the app now */
+  --color-peach-800: #5c3a24;
+  --color-peach-900: #3d2618;  /* in the app now */
+  --color-peach-950: #2a1b12;  /* in the app now */
+  /* Feedback / Status · success (shape: emerald) */
+  --color-success-50: #eefcf4;
+  --color-success-100: #d4f8e2;
+  --color-success-150: #c1f4d6;
+  --color-success-200: #aef0ca;
+  --color-success-250: #93eabb;
+  --color-success-300: #75e4ad;
+  --color-success-350: #5fd99b;
+  --color-success-400: #47cd89;  /* in the app now */
+  --color-success-450: #3cc17c;
+  --color-success-500: #31b670;
+  --color-success-550: #20a562;
+  --color-success-600: #079455;  /* in the app now */
+  --color-success-700: #017648;
+  --color-success-800: #005d3b;
+  --color-success-900: #004c33;
+  --color-success-950: #002a1d;
+  /* Feedback / Status · error (shape: red) */
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;  /* in the app now */
+  --color-error-150: #fed8d5;
+  --color-error-200: #fdccc9;
+  --color-error-250: #fcbab5;
+  --color-error-300: #fba8a1;
+  --color-error-350: #fb8d84;
+  --color-error-400: #f97066;  /* in the app now */
+  --color-error-450: #f55c50;
+  --color-error-500: #f04438;  /* in the app now */
+  --color-error-550: #e4392d;
+  --color-error-600: #d92d20;  /* in the app now */
+  --color-error-700: #b42318;  /* in the app now */
+  --color-error-800: #93231e;
+  --color-error-900: #772722;
+  --color-error-950: #3f1512;  /* in the app now */
+  /* Feedback / Status · warning (shape: amber) */
+  --color-warning-50: #fffaeb;  /* in the app now */
+  --color-warning-100: #fef0c7;  /* in the app now */
+  --color-warning-150: #fee8a9;
+  --color-warning-200: #fedf89;  /* in the app now */
+  --color-warning-250: #fed569;
+  --color-warning-300: #ffca40;
+  --color-warning-350: #febd31;
+  --color-warning-400: #fdb022;  /* in the app now */
+  --color-warning-450: #fba012;
+  --color-warning-500: #f79009;  /* in the app now */
+  --color-warning-550: #e97c08;
+  --color-warning-600: #da690c;
+  --color-warning-700: #b54708;  /* in the app now */
+  --color-warning-800: #7f4800;
+  --color-warning-900: #5c4210;  /* in the app now */
+  --color-warning-950: #2b2006;  /* in the app now */
+  /* Feedback / Status · info (shape: blue) */
+  --color-info-50: #eff8ff;  /* in the app now */
+  --color-info-100: #d1e9ff;  /* in the app now */
+  --color-info-150: #c4e3ff;
+  --color-info-200: #b7ddff;
+  --color-info-250: #a1d5ff;
+  --color-info-300: #89cdff;
+  --color-info-350: #6ebffe;
+  --color-info-400: #53b1fd;  /* in the app now */
+  --color-info-450: #3fa1fc;
+  --color-info-500: #2e90fa;  /* in the app now */
+  --color-info-550: #2080f5;
+  --color-info-600: #1570ef;  /* in the app now */
+  --color-info-700: #005ed2;
+  --color-info-800: #004da9;
+  --color-info-900: #134482;
+  --color-info-950: #0f2a4d;  /* in the app now */
+  /* Data visualization · sky (shape: sky) */
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #dff2ff;  /* in the app now */
+  --color-sky-150: #cfecfd;
+  --color-sky-200: #bde7fa;  /* in the app now */
+  --color-sky-250: #a1ddf8;
+  --color-sky-300: #84d3f6;
+  --color-sky-350: #6ac6f3;
+  --color-sky-400: #4fb8f0;  /* in the app now */
+  --color-sky-450: #36afee;
+  --color-sky-500: #0ba5ec;  /* in the app now */
+  --color-sky-550: #0595db;
+  --color-sky-600: #0085ca;  /* in the app now */
+  --color-sky-700: #006aa2;
+  --color-sky-800: #015a85;
+  --color-sky-900: #044a6c;
+  --color-sky-950: #052f47;
+  /* Data visualization · indigo (shape: indigo) */
+  --color-indigo-50: #eef4ff;
+  --color-indigo-100: #e0eaff;  /* in the app now */
+  --color-indigo-150: #d3e1ff;
+  --color-indigo-200: #c7d7fe;  /* in the app now */
+  --color-indigo-250: #b7c9fd;
+  --color-indigo-300: #a8bafb;
+  --color-indigo-350: #98a6f9;
+  --color-indigo-400: #8b91f5;  /* in the app now */
+  --color-indigo-450: #7682f4;
+  --color-indigo-500: #6172f3;  /* in the app now */
+  --color-indigo-550: #5563ed;
+  --color-indigo-600: #4a54e7;
+  --color-indigo-700: #3f46c9;
+  --color-indigo-800: #343ca2;
+  --color-indigo-900: #31377f;
+  --color-indigo-950: #1e204a;
+  /* Data visualization · violet (shape: violet) */
+  --color-violet-50: #efeafd;  /* in the app now */
+  --color-violet-100: #e8dfff;
+  --color-violet-150: #e0d5ff;
+  --color-violet-200: #d8cbff;
+  --color-violet-250: #cbb9ff;
+  --color-violet-300: #bea7ff;
+  --color-violet-350: #ac91f8;
+  --color-violet-400: #9b7bf0;  /* in the app now */
+  --color-violet-450: #8b6bf4;
+  --color-violet-500: #7a5af8;  /* in the app now */
+  --color-violet-550: #764af6;
+  --color-violet-600: #7237f3;
+  --color-violet-700: #6927da;  /* in the app now */
+  --color-violet-800: #4a1fb8;  /* in the app now */
+  --color-violet-900: #402788;
+  --color-violet-950: #2a1f4d;  /* in the app now */
+  /* Data visualization · pink (shape: pink) */
+  --color-pink-50: #fdf2fa;  /* in the app now */
+  --color-pink-100: #fce7f6;  /* in the app now */
+  --color-pink-150: #fcdbf3;
+  --color-pink-200: #fccfef;
+  --color-pink-250: #fcbce8;
+  --color-pink-300: #fca8e0;
+  --color-pink-350: #f98dd4;
+  --color-pink-400: #f670c7;  /* in the app now */
+  --color-pink-450: #f25cc1;
+  --color-pink-500: #ee46bc;  /* in the app now */
+  --color-pink-550: #e637a6;
+  --color-pink-600: #dd2590;  /* in the app now */
+  --color-pink-700: #c11574;  /* in the app now */
+  --color-pink-800: #9c1764;
+  --color-pink-900: #7f1d59;
+  --color-pink-950: #4a1036;  /* in the app now */
+  /* Data visualization · orange (shape: orange) */
+  --color-orange-50: #fff4ed;
+  --color-orange-100: #ffe6d5;  /* in the app now */
+  --color-orange-150: #ffdbc5;
+  --color-orange-200: #ffd0b5;
+  --color-orange-250: #ffc2a0;
+  --color-orange-300: #ffb48b;
+  --color-orange-350: #ffa073;
+  --color-orange-400: #ff8a5c;  /* in the app now */
+  --color-orange-450: #fb7d53;
+  --color-orange-500: #f6704a;
+  --color-orange-550: #ee633b;
+  --color-orange-600: #e5562a;  /* in the app now */
+  --color-orange-700: #c4320a;  /* in the app now */
+  --color-orange-800: #9d3002;
+  --color-orange-900: #7e300e;
+  --color-orange-950: #4a1e0a;  /* in the app now */
+  /* Data visualization · yellow (shape: yellow) */
+  --color-yellow-50: #fef9e8;
+  --color-yellow-100: #fff3c4;  /* in the app now */
+  --color-yellow-150: #ffefaf;
+  --color-yellow-200: #ffea98;
+  --color-yellow-250: #ffe273;
+  --color-yellow-300: #ffda41;
+  --color-yellow-350: #fdd02f;
+  --color-yellow-400: #fac515;  /* in the app now */
+  --color-yellow-450: #f2b70d;
+  --color-yellow-500: #eaaa08;  /* in the app now */
+  --color-yellow-550: #e5a504;
+  --color-yellow-600: #e0a100;  /* in the app now */
+  --color-yellow-700: #b37300;
+  --color-yellow-800: #945c00;
+  --color-yellow-900: #7e4c04;
+  --color-yellow-950: #4a2802;
+  /* Data visualization · teal (shape: teal) */
+  --color-teal-50: #f0fdf9;
+  --color-teal-100: #ccfbef;  /* in the app now */
+  --color-teal-150: #b4f9e8;
+  --color-teal-200: #99f7e0;
+  --color-teal-250: #7af1d7;
+  --color-teal-300: #52ebcf;
+  --color-teal-350: #41dfc3;
+  --color-teal-400: #2ed3b7;  /* in the app now */
+  --color-teal-450: #23c5aa;
+  --color-teal-500: #15b79e;  /* in the app now */
+  --color-teal-550: #10a591;
+  --color-teal-600: #0e9384;  /* in the app now */
+  --color-teal-700: #107569;  /* in the app now */
+  --color-teal-800: #0a5d55;
+  --color-teal-900: #104d46;
+  --color-teal-950: #042e2b;
+  /* Opacity. Shadows and scrims in the app use neutral-950 (13 18 28), not pure black. */
+  --color-white-alpha-0: rgb(255 255 255 / 0);
+  --color-white-alpha-2: rgb(255 255 255 / 0.02);
+  --color-white-alpha-4: rgb(255 255 255 / 0.04);
+  --color-white-alpha-6: rgb(255 255 255 / 0.06);
+  --color-white-alpha-8: rgb(255 255 255 / 0.08);
+  --color-white-alpha-10: rgb(255 255 255 / 0.1);
+  --color-white-alpha-12: rgb(255 255 255 / 0.12);
+  --color-white-alpha-14: rgb(255 255 255 / 0.14);
+  --color-white-alpha-16: rgb(255 255 255 / 0.16);
+  --color-white-alpha-18: rgb(255 255 255 / 0.18);
+  --color-white-alpha-20: rgb(255 255 255 / 0.2);
+  --color-white-alpha-22: rgb(255 255 255 / 0.22);
+  --color-white-alpha-24: rgb(255 255 255 / 0.24);
+  --color-white-alpha-26: rgb(255 255 255 / 0.26);
+  --color-white-alpha-28: rgb(255 255 255 / 0.28);
+  --color-white-alpha-30: rgb(255 255 255 / 0.3);
+  --color-white-alpha-32: rgb(255 255 255 / 0.32);
+  --color-white-alpha-34: rgb(255 255 255 / 0.34);
+  --color-white-alpha-36: rgb(255 255 255 / 0.36);
+  --color-white-alpha-38: rgb(255 255 255 / 0.38);
+  --color-white-alpha-40: rgb(255 255 255 / 0.4);
+  --color-white-alpha-42: rgb(255 255 255 / 0.42);
+  --color-white-alpha-44: rgb(255 255 255 / 0.44);
+  --color-white-alpha-46: rgb(255 255 255 / 0.46);
+  --color-white-alpha-48: rgb(255 255 255 / 0.48);
+  --color-white-alpha-50: rgb(255 255 255 / 0.5);
+  --color-white-alpha-52: rgb(255 255 255 / 0.52);
+  --color-white-alpha-54: rgb(255 255 255 / 0.54);
+  --color-white-alpha-56: rgb(255 255 255 / 0.56);
+  --color-white-alpha-58: rgb(255 255 255 / 0.58);
+  --color-white-alpha-60: rgb(255 255 255 / 0.6);
+  --color-white-alpha-62: rgb(255 255 255 / 0.62);
+  --color-white-alpha-64: rgb(255 255 255 / 0.64);
+  --color-white-alpha-66: rgb(255 255 255 / 0.66);
+  --color-white-alpha-68: rgb(255 255 255 / 0.68);
+  --color-white-alpha-70: rgb(255 255 255 / 0.7);
+  --color-white-alpha-72: rgb(255 255 255 / 0.72);
+  --color-white-alpha-74: rgb(255 255 255 / 0.74);
+  --color-white-alpha-76: rgb(255 255 255 / 0.76);
+  --color-white-alpha-78: rgb(255 255 255 / 0.78);
+  --color-white-alpha-80: rgb(255 255 255 / 0.8);
+  --color-white-alpha-82: rgb(255 255 255 / 0.82);
+  --color-white-alpha-84: rgb(255 255 255 / 0.84);
+  --color-white-alpha-86: rgb(255 255 255 / 0.86);
+  --color-white-alpha-88: rgb(255 255 255 / 0.88);
+  --color-white-alpha-90: rgb(255 255 255 / 0.9);
+  --color-white-alpha-92: rgb(255 255 255 / 0.92);
+  --color-white-alpha-94: rgb(255 255 255 / 0.94);
+  --color-white-alpha-96: rgb(255 255 255 / 0.96);
+  --color-white-alpha-98: rgb(255 255 255 / 0.98);
+  --color-white-alpha-100: #ffffff;
+  --color-black-alpha-0: rgb(0 0 0 / 0);
+  --color-black-alpha-2: rgb(0 0 0 / 0.02);
+  --color-black-alpha-4: rgb(0 0 0 / 0.04);
+  --color-black-alpha-6: rgb(0 0 0 / 0.06);
+  --color-black-alpha-8: rgb(0 0 0 / 0.08);
+  --color-black-alpha-10: rgb(0 0 0 / 0.1);
+  --color-black-alpha-12: rgb(0 0 0 / 0.12);
+  --color-black-alpha-14: rgb(0 0 0 / 0.14);
+  --color-black-alpha-16: rgb(0 0 0 / 0.16);
+  --color-black-alpha-18: rgb(0 0 0 / 0.18);
+  --color-black-alpha-20: rgb(0 0 0 / 0.2);
+  --color-black-alpha-22: rgb(0 0 0 / 0.22);
+  --color-black-alpha-24: rgb(0 0 0 / 0.24);
+  --color-black-alpha-26: rgb(0 0 0 / 0.26);
+  --color-black-alpha-28: rgb(0 0 0 / 0.28);
+  --color-black-alpha-30: rgb(0 0 0 / 0.3);
+  --color-black-alpha-32: rgb(0 0 0 / 0.32);
+  --color-black-alpha-34: rgb(0 0 0 / 0.34);
+  --color-black-alpha-36: rgb(0 0 0 / 0.36);
+  --color-black-alpha-38: rgb(0 0 0 / 0.38);
+  --color-black-alpha-40: rgb(0 0 0 / 0.4);
+  --color-black-alpha-42: rgb(0 0 0 / 0.42);
+  --color-black-alpha-44: rgb(0 0 0 / 0.44);
+  --color-black-alpha-46: rgb(0 0 0 / 0.46);
+  --color-black-alpha-48: rgb(0 0 0 / 0.48);
+  --color-black-alpha-50: rgb(0 0 0 / 0.5);
+  --color-black-alpha-52: rgb(0 0 0 / 0.52);
+  --color-black-alpha-54: rgb(0 0 0 / 0.54);
+  --color-black-alpha-56: rgb(0 0 0 / 0.56);
+  --color-black-alpha-58: rgb(0 0 0 / 0.58);
+  --color-black-alpha-60: rgb(0 0 0 / 0.6);
+  --color-black-alpha-62: rgb(0 0 0 / 0.62);
+  --color-black-alpha-64: rgb(0 0 0 / 0.64);
+  --color-black-alpha-66: rgb(0 0 0 / 0.66);
+  --color-black-alpha-68: rgb(0 0 0 / 0.68);
+  --color-black-alpha-70: rgb(0 0 0 / 0.7);
+  --color-black-alpha-72: rgb(0 0 0 / 0.72);
+  --color-black-alpha-74: rgb(0 0 0 / 0.74);
+  --color-black-alpha-76: rgb(0 0 0 / 0.76);
+  --color-black-alpha-78: rgb(0 0 0 / 0.78);
+  --color-black-alpha-80: rgb(0 0 0 / 0.8);
+  --color-black-alpha-82: rgb(0 0 0 / 0.82);
+  --color-black-alpha-84: rgb(0 0 0 / 0.84);
+  --color-black-alpha-86: rgb(0 0 0 / 0.86);
+  --color-black-alpha-88: rgb(0 0 0 / 0.88);
+  --color-black-alpha-90: rgb(0 0 0 / 0.9);
+  --color-black-alpha-92: rgb(0 0 0 / 0.92);
+  --color-black-alpha-94: rgb(0 0 0 / 0.94);
+  --color-black-alpha-96: rgb(0 0 0 / 0.96);
+  --color-black-alpha-98: rgb(0 0 0 / 0.98);
+  --color-black-alpha-100: #000000;
+  --color-neutral-alpha-0: rgb(13 18 28 / 0);
+  --color-neutral-alpha-2: rgb(13 18 28 / 0.02);
+  --color-neutral-alpha-4: rgb(13 18 28 / 0.04);
+  --color-neutral-alpha-6: rgb(13 18 28 / 0.06);
+  --color-neutral-alpha-8: rgb(13 18 28 / 0.08);
+  --color-neutral-alpha-10: rgb(13 18 28 / 0.1);
+  --color-neutral-alpha-12: rgb(13 18 28 / 0.12);
+  --color-neutral-alpha-14: rgb(13 18 28 / 0.14);
+  --color-neutral-alpha-16: rgb(13 18 28 / 0.16);
+  --color-neutral-alpha-18: rgb(13 18 28 / 0.18);
+  --color-neutral-alpha-20: rgb(13 18 28 / 0.2);
+  --color-neutral-alpha-22: rgb(13 18 28 / 0.22);
+  --color-neutral-alpha-24: rgb(13 18 28 / 0.24);
+  --color-neutral-alpha-26: rgb(13 18 28 / 0.26);
+  --color-neutral-alpha-28: rgb(13 18 28 / 0.28);
+  --color-neutral-alpha-30: rgb(13 18 28 / 0.3);
+  --color-neutral-alpha-32: rgb(13 18 28 / 0.32);
+  --color-neutral-alpha-34: rgb(13 18 28 / 0.34);
+  --color-neutral-alpha-36: rgb(13 18 28 / 0.36);
+  --color-neutral-alpha-38: rgb(13 18 28 / 0.38);
+  --color-neutral-alpha-40: rgb(13 18 28 / 0.4);
+  --color-neutral-alpha-42: rgb(13 18 28 / 0.42);
+  --color-neutral-alpha-44: rgb(13 18 28 / 0.44);
+  --color-neutral-alpha-46: rgb(13 18 28 / 0.46);
+  --color-neutral-alpha-48: rgb(13 18 28 / 0.48);
+  --color-neutral-alpha-50: rgb(13 18 28 / 0.5);
+  --color-neutral-alpha-52: rgb(13 18 28 / 0.52);
+  --color-neutral-alpha-54: rgb(13 18 28 / 0.54);
+  --color-neutral-alpha-56: rgb(13 18 28 / 0.56);
+  --color-neutral-alpha-58: rgb(13 18 28 / 0.58);
+  --color-neutral-alpha-60: rgb(13 18 28 / 0.6);
+  --color-neutral-alpha-62: rgb(13 18 28 / 0.62);
+  --color-neutral-alpha-64: rgb(13 18 28 / 0.64);
+  --color-neutral-alpha-66: rgb(13 18 28 / 0.66);
+  --color-neutral-alpha-68: rgb(13 18 28 / 0.68);
+  --color-neutral-alpha-70: rgb(13 18 28 / 0.7);
+  --color-neutral-alpha-72: rgb(13 18 28 / 0.72);
+  --color-neutral-alpha-74: rgb(13 18 28 / 0.74);
+  --color-neutral-alpha-76: rgb(13 18 28 / 0.76);
+  --color-neutral-alpha-78: rgb(13 18 28 / 0.78);
+  --color-neutral-alpha-80: rgb(13 18 28 / 0.8);
+  --color-neutral-alpha-82: rgb(13 18 28 / 0.82);
+  --color-neutral-alpha-84: rgb(13 18 28 / 0.84);
+  --color-neutral-alpha-86: rgb(13 18 28 / 0.86);
+  --color-neutral-alpha-88: rgb(13 18 28 / 0.88);
+  --color-neutral-alpha-90: rgb(13 18 28 / 0.9);
+  --color-neutral-alpha-92: rgb(13 18 28 / 0.92);
+  --color-neutral-alpha-94: rgb(13 18 28 / 0.94);
+  --color-neutral-alpha-96: rgb(13 18 28 / 0.96);
+  --color-neutral-alpha-98: rgb(13 18 28 / 0.98);
+  --color-neutral-alpha-100: #0d121c;
+}
+
+:root {
   /* Base / grey */
-  --grey-200: #e3e8ef; /* Base/--grey/200-Effect */
-  --grey-300: #9aa4b2; /* Base/--grey/300-Stroke */
-  --grey-400: #697586; /* Base/--grey/400 */
-  --grey-500: #364152; /* Base/--grey/500-Main */
-  --grey-700: #202939; /* Base/--grey/700 */
-  --grey-800: #121926; /* Base/--grey/800 */
-  --grey-900: #0d121c; /* Base/--grey/900 */
+  --grey-200: var(--color-neutral-200); /* Base/--grey/200-Effect */
+  --grey-300: var(--color-neutral-400); /* Base/--grey/300-Stroke */
+  --grey-400: var(--color-neutral-500); /* Base/--grey/400 */
+  --grey-500: var(--color-neutral-700); /* Base/--grey/500-Main */
+  --grey-700: var(--color-neutral-800); /* Base/--grey/700 */
+  --grey-800: var(--color-neutral-900); /* Base/--grey/800 */
+  --grey-900: var(--color-neutral-950); /* Base/--grey/900 */
 
   /* Base / backgrounds */
-  --bg-1: #fcfcfd; /* Base/_background/bg-1 — modals, sheets */
-  --bg-2: #f9fafb; /* Base/_background/bg-2 — list sheet */
-  --bg-3: #f3f4f6; /* Base/_background/bg-3 — app canvas */
-  --bg-4: #eaecf0; /* Base/_background/bg-4 — idle chips */
-  --bg-white: #ffffff;
-  --bg-dark: #0d121c;
+  --bg-1: var(--color-white); /* Base/_background/bg-1 — modals, sheets */
+  --bg-2: var(--color-neutral-50); /* Base/_background/bg-2 — list sheet */
+  --bg-3: var(--color-neutral-50); /* Base/_background/bg-3 — app canvas */
+  --bg-4: var(--color-neutral-100); /* Base/_background/bg-4 — idle chips */
+  --bg-white: var(--color-white);
+  --bg-dark: var(--color-neutral-950);
 
   /* Base / borders */
-  --bd-0: #eef2f6; /* Base/_border/bd-0 — row dividers */
-  --bd-1: #e3e8ef; /* Base/_border/bd-1 */
-  --bd-2: #cdd5df; /* Base/_border/bd-2 — glass side hairline */
-  --bd-3: #cdd5df; /* Base/_border/bd-3 — outlined buttons */
+  --bd-0: var(--color-neutral-100); /* Base/_border/bd-0 — row dividers */
+  --bd-1: var(--color-neutral-200); /* Base/_border/bd-1 */
+  --bd-2: var(--color-neutral-300); /* Base/_border/bd-2 — glass side hairline */
+  --bd-3: var(--color-neutral-300); /* Base/_border/bd-3 — outlined buttons */
 
   /* Base / text */
-  --text-900: #0d121c; /* Base/_text/dark-900 — headings, amounts */
-  --text-700: #364152; /* Base/_text/dark-700 (main) — body */
-  --text-white: #ffffff;
-  --text-error: #f04438; /* Base/_text/text-error */
+  --text-900: var(--color-neutral-950); /* Base/_text/dark-900 — headings, amounts */
+  --text-700: var(--color-neutral-700); /* Base/_text/dark-700 (main) — body */
+  --text-white: var(--color-white);
+  --text-error: var(--color-error-500); /* Base/_text/text-error */
 
   /* Brand (green) */
-  --brand-25: #fdfefb;
-  --brand-50: #f2faeb;
-  --brand-100: #e2f4d3;
-  --brand-200: #c8e9ad; /* Brand/200-Effect — user chat bubble */
-  --brand-300: #a4da7c;
-  --brand-400: #83c853; /* date pill border */
-  --brand-500: #5fa82f; /* Brand/500-Main — confirm button, logo */
-  --brand-600: #4c8a26; /* Brand/600 — "Available" in Finance */
-  --brand-700: #3b6922; /* incoming amounts */
-  --brand-800: #2c481f; /* text on green cards */
+  --brand-25: var(--color-brand-50);
+  --brand-50: var(--color-brand-50);
+  --brand-100: var(--color-brand-100);
+  --brand-200: var(--color-brand-200); /* Brand/200-Effect — user chat bubble */
+  --brand-300: var(--color-brand-300);
+  --brand-400: var(--color-brand-400); /* date pill border */
+  --brand-500: var(--color-brand-500); /* Brand/500-Main — confirm button, logo */
+  --brand-600: var(--color-brand-600); /* Brand/600 — "Available" in Finance */
+  --brand-700: var(--color-brand-700); /* incoming amounts */
+  --brand-800: var(--color-brand-800); /* text on green cards */
 
   /* Category labels on transaction rows (Final page): Food, Transport, Received.
      Figma names the purple one "Brand/700" too — kept separate from the green --brand-700 on purpose. */
-  --category-food: #c85a34; /* Secondary/500-Main */
-  --category-transport: #1570ef; /* Base/_text/text-notice */
-  --category-received: #4a1fb8;
+  --category-food: var(--color-peach-500); /* Secondary/500-Main */
+  --category-transport: var(--color-info-600); /* Base/_text/text-notice */
+  --category-received: var(--color-violet-800);
 
   /* Secondary (peach) */
-  --secondary-25: #fcf6f0;
-  --secondary-100: #f8eadc; /* outgoing icon tile */
-  --secondary-300: #e5b28c; /* confirm card border */
-  --secondary-500: #c85a34; /* outgoing arrow */
+  --secondary-25: var(--color-peach-50);
+  --secondary-100: var(--color-peach-100); /* outgoing icon tile */
+  --secondary-300: var(--color-peach-300); /* confirm card border */
+  --secondary-500: var(--color-peach-500); /* outgoing arrow */
 
   /* Accent used by Due (the transport label). Teal, lime and blue-700 were dropped: no screen used them. */
-  --blue-100: #dff2ff;
+  --blue-100: var(--color-sky-100);
 
   /* Opacity helpers */
   --white-8: rgb(255 255 255 / 8%);
@@ -82,7 +487,7 @@
   --dark-24: rgb(13 18 28 / 24%); /* segmented tabs track */
   --dark-48: rgb(13 18 28 / 48%); /* modal scrim */
   --dark-64: rgb(13 18 28 / 64%);
-  --text-disabled: #9aa4b2;
+  --text-disabled: var(--color-neutral-400);
 
   /* Spacing (sp-*) */
   --sp-0: 0px;
@@ -173,131 +578,135 @@
   );
 
   /* Layers (ios/DESIGN.md): every page and sheet sits on the canvas; cards and rows are white. */
-  --canvas: #f2f3f6;
+  --canvas: var(--color-neutral-100);
   --card: var(--bg-white);
-  --segment-on: #ffffff; /* picked pill on a grey track */
-  --keypad-tray: #dfe1e6;
-  --keypad-key: #ffffff;
-  --keypad-delete: #cdd5df; /* the ⌫ key */
-  --action: #3b6922; /* prominent buttons with white text */
-  --success: #079455; /* gain, done */
-  --today-red: #d92d20; /* the only red: today's dot */
-  --on-dark: #dce5d6;
-  --on-dark-muted: #b3bfad;
-  --brand-900: #14270c;
+  --segment-on: var(--color-white); /* picked pill on a grey track */
+  --keypad-tray: var(--color-neutral-200);
+  --keypad-key: var(--color-white);
+  --keypad-delete: var(--color-neutral-300); /* the ⌫ key */
+  --action: var(--color-brand-700); /* prominent buttons with white text */
+  --success: var(--color-success-600); /* gain, done */
+  --today-red: var(--color-error-600); /* the only red: today's dot */
+  --on-dark: var(--color-brand-50);
+  --on-dark-muted: var(--color-neutral-300);
+  --brand-900: var(--color-brand-900);
   /* ── Palettes (iOS Tokens.billTile / assetKind / assetTile / category). Pick from these;
      don't invent new hues in a screen. ── */
   /* Bill tiles: solid, and soft background + ink for the statement list. */
-  --bill-house: #dd2590; /* pink, so purple stays for installments */
-  --bill-installment: #7a5af8; /* every installment on Due */
-  --bill-other: #4b5565; /* Other payments on Due */
-  --bill-drop: #1bacee;
-  --bill-gas-pump: #15b79e;
-  --bill-lightning: #ff4405;
-  --bill-phone: #5fa82f;
-  --bill-student: #1570ef;
-  --bill-monitor: #c85a34;
-  --bill-bell: #364152;
-  --bill-house-soft: #fce7f6;
-  --bill-house-ink: #c11574;
-  --bill-drop-soft: #dff2ff;
-  --bill-drop-ink: #0085ca;
-  --bill-gas-pump-soft: #ccfbef;
-  --bill-gas-pump-ink: #107569;
-  --bill-lightning-soft: #ffe6d5;
-  --bill-lightning-ink: #c4320a;
-  --bill-phone-soft: #e2f4d3;
-  --bill-phone-ink: #3b6922;
-  --bill-student-soft: #d1e9ff;
-  --bill-student-ink: #1570ef;
-  --bill-monitor-soft: #f8eadc;
-  --bill-monitor-ink: #c85a34;
-  --bill-bell-soft: #eaecf0;
-  --bill-bell-ink: #364152;
+  --bill-house: var(--color-pink-600); /* pink, so purple stays for installments */
+  --bill-installment: var(--color-violet-500); /* every installment on Due */
+  --bill-other: var(--color-neutral-600); /* Other payments on Due */
+  --bill-drop: var(--color-sky-500);
+  --bill-gas-pump: var(--color-teal-500);
+  --bill-lightning: var(--color-orange-600);
+  --bill-phone: var(--color-brand-500);
+  --bill-student: var(--color-info-600);
+  --bill-monitor: var(--color-peach-500);
+  --bill-bell: var(--color-neutral-700);
+  --bill-house-soft: var(--color-pink-100);
+  --bill-house-ink: var(--color-pink-700);
+  --bill-drop-soft: var(--color-sky-100);
+  --bill-drop-ink: var(--color-sky-600);
+  --bill-gas-pump-soft: var(--color-teal-100);
+  --bill-gas-pump-ink: var(--color-teal-700);
+  --bill-lightning-soft: var(--color-orange-100);
+  --bill-lightning-ink: var(--color-orange-700);
+  --bill-phone-soft: var(--color-brand-100);
+  --bill-phone-ink: var(--color-brand-700);
+  --bill-student-soft: var(--color-info-100);
+  --bill-student-ink: var(--color-info-600);
+  --bill-monitor-soft: var(--color-peach-100);
+  --bill-monitor-ink: var(--color-peach-500);
+  --bill-bell-soft: var(--color-neutral-100);
+  --bill-bell-ink: var(--color-neutral-700);
   /* Asset groups (pies, legends). */
   --asset-available: var(--brand-600);
-  --asset-growing: #eaaa08;
-  --asset-aside: #5d65ef;
-  --asset-owed: #e5562a;
+  --asset-growing: var(--color-yellow-500);
+  --asset-aside: var(--color-indigo-500);
+  --asset-owed: var(--color-orange-600);
   /* Asset tiles (solid, white mark). */
-  --asset-gold: #f4b400;
-  --asset-fund: #1570ef;
-  --asset-bank: #6927da;
-  --asset-cash: #4c8a26;
-  --asset-lent: #e5562a;
-  --asset-usd: #12805c;
-  --asset-stock: #0e9384;
-  --asset-coin: #f79009;
-  --asset-piggy: #dd2590;
+  --asset-gold: var(--color-yellow-500);
+  --asset-fund: var(--color-info-600);
+  --asset-bank: var(--color-violet-700);
+  --asset-cash: var(--color-brand-600);
+  --asset-lent: var(--color-orange-600);
+  --asset-usd: var(--color-success-700);
+  --asset-stock: var(--color-teal-600);
+  --asset-coin: var(--color-warning-500);
+  --asset-piggy: var(--color-pink-600);
   /* What a spend was for (Analytics), and how needed it was. */
-  --kind-housing: #7a5af8;
-  --kind-health: #f04438;
-  --kind-education: #0ba5ec;
-  --kind-technology: #475467;
-  --kind-hobbies: #e0a100;
-  --kind-shopping: #ee46bc;
-  --kind-travel: #00ba90;
-  --kind-social: #ff8000;
-  --kind-subscriptions: #6172f3;
-  --need-worthwhile: #2e90fa;
-  --need-optional: #98a2b3;
+  --kind-housing: var(--color-violet-500);
+  --kind-health: var(--color-error-500);
+  --kind-education: var(--color-sky-500);
+  --kind-technology: var(--color-neutral-600);
+  --kind-hobbies: var(--color-yellow-600);
+  --kind-shopping: var(--color-pink-500);
+  --kind-travel: var(--color-teal-500);
+  --kind-social: var(--color-warning-500);
+  --kind-subscriptions: var(--color-indigo-500);
+  --need-worthwhile: var(--color-info-500);
+  --need-optional: var(--color-neutral-400);
   /* Chart accents: orange (money out cards), blue, gold (saving goal). */
-  --chart-orange: #ff8000;
-  --chart-blue: #2e90fa;
-  --chart-gold: #ffc400;
-  --chart-gold-ink: #e0a100;
-  --chart-gold-track: #fff3c4;
-  --chart-green: #00c900;
-  --chart-teal: #00ba90;
-  --chart-red: #ff4d00;
+  --chart-orange: var(--color-warning-500);
+  --chart-blue: var(--color-info-500);
+  --chart-gold: var(--color-yellow-400);
+  --chart-gold-ink: var(--color-yellow-600);
+  --chart-gold-track: var(--color-yellow-100);
+  --chart-green: var(--color-brand-400);
+  --chart-teal: var(--color-teal-500);
+  --chart-red: var(--color-orange-600);
   /* Who you still owe, in order. */
-  --debt-1: #f97066;
-  --debt-2: #fdb022;
-  --debt-3: #7a5af8;
-  --debt-4: #2e90fa;
-  --debt-5: #00ba90;
-  --debt-6: #ee46bc;
+  --debt-1: var(--color-error-400);
+  --debt-2: var(--color-warning-400);
+  --debt-3: var(--color-violet-500);
+  --debt-4: var(--color-info-500);
+  --debt-5: var(--color-teal-500);
+  --debt-6: var(--color-pink-500);
   /* Money out / in signs on the cards. */
-  --flow-out: #e5562a;
+  --flow-out: var(--color-orange-600);
   /* Family loans: money received. Yourself: learning, moving, health. */
-  --loan-received: #7a5af8;
-  --self-learning: #2e90fa;
-  --self-moving: #0ba5ec;
-  --self-health: #6172f3;
+  --loan-received: var(--color-violet-500);
+  --self-learning: var(--color-info-500);
+  --self-moving: var(--color-sky-500);
+  --self-health: var(--color-indigo-500);
   /* The profile avatar. */
-  --avatar: #ec6531;
+  --avatar: var(--color-orange-600);
   /* Category label backgrounds. */
-  --received-soft: #efeafd;
+  --received-soft: var(--color-violet-50);
   /* Delete buttons (system destructive red) and their soft fill. */
-  --danger: #d92d20;
-  --danger-soft: #fee4e2;
+  --danger: var(--color-error-600);
+  --danger-soft: var(--color-error-100);
   /* Quiet amber note (the report-a-problem warning). */
-  --warn-bg: #fffaeb;
-  --warn-bd: #fedf89;
-  --warn-ink: #b54708;
+  --warn-bg: var(--color-warning-50);
+  --warn-bd: var(--color-warning-200);
+  --warn-ink: var(--color-warning-700);
+  /* Info (blue): a neutral notice, e.g. "synced", "rates updated". */
+  --info: var(--color-info-600);
+  --info-soft: var(--color-info-50);
+  --info-ink: var(--color-info-800);
   /* Surfaces that stay the same in both modes. */
-  --white: #ffffff; /* marks on coloured tiles and the dark card */
-  --hero-from: #345824; /* the dark green card */
-  --hero-to: #14270c;
-  --camera-bg: #0d121c; /* Scan, always dark */
-  --camera-surface: #1d2433;
+  --white: var(--color-white); /* marks on coloured tiles and the dark card */
+  --hero-from: var(--color-brand-800); /* the dark green card */
+  --hero-to: var(--color-brand-900);
+  --camera-bg: var(--color-neutral-950); /* Scan, always dark */
+  --camera-surface: var(--color-neutral-800);
   /* Tag fills (Select tag). */
-  --tag-food: #f8eadc;
-  --tag-drinks: #bde7fa;
-  --tag-transit: #ccfbef;
-  --tag-health: #c11574;
-  --tag-housing: #e0eaff;
-  --tag-education: #c7d7fe;
-  --tag-snacks: #b42318;
-  --tag-gas: #ffe6d5;
-  --tag-shopping: #fce7f6;
-  --tag-internet: #e2f4d3;
-  --tag-clothing: #fef0c7;
-  --tag-medical: #fee4e2;
+  --tag-food: var(--color-peach-100);
+  --tag-drinks: var(--color-sky-200);
+  --tag-transit: var(--color-teal-100);
+  --tag-health: var(--color-pink-700);
+  --tag-housing: var(--color-indigo-100);
+  --tag-education: var(--color-indigo-200);
+  --tag-snacks: var(--color-error-700);
+  --tag-gas: var(--color-orange-100);
+  --tag-shopping: var(--color-pink-100);
+  --tag-internet: var(--color-brand-100);
+  --tag-clothing: var(--color-warning-100);
+  --tag-medical: var(--color-error-100);
 
   /* Invested in people: family leans pink, yourself blue. */
-  --life-family: #dd2590;
-  --life-self: #1570ef;
+  --life-family: var(--color-pink-600);
+  --life-self: var(--color-info-600);
   --life-family-bg: linear-gradient(135deg, #fdf2fa, #fce7f6);
   --life-self-bg: linear-gradient(135deg, #eff8ff, #d1e9ff);
   /* Soft green light at the top of Today and Due. */
@@ -308,86 +717,89 @@
 /* Dark mode: greys and surfaces flip, brand colours lift a step so they read on dark.
    Auto follows the phone; Profile › Display › Appearance can force Light or Dark. */
 :root[data-theme="dark"] {
-  --grey-200: #262e3c;
-  --grey-300: #697586;
-  --grey-400: #9aa4b2;
-  --grey-500: #cdd5df;
-  --grey-700: #e3e8ef;
-  --grey-800: #eef2f6;
-  --grey-900: #f3f4f6;
-  --bg-1: #171c25;
-  --bg-2: #12161f;
-  --bg-3: #0c1019;
-  --bg-4: #1d2533;
-  --bg-white: #171c25;
-  --bd-0: #1d2533;
-  --bd-1: #262e3c;
-  --bd-2: #364152;
-  --bd-3: #364152;
-  --text-900: #f3f4f6;
-  --text-700: #cdd5df;
-  --text-disabled: #697586;
-  --brand-25: #0f1a09;
-  --brand-50: #142410;
-  --brand-100: #1c3314;
-  --brand-200: #2c481f;
-  --brand-300: #3b6922;
-  --brand-400: #4c8a26;
-  --brand-500: #6db83b;
-  --brand-600: #83c853;
-  --brand-700: #9cd472;
-  --brand-800: #c8e9ad;
-  --brand-900: #e2f4d3;
-  --category-food: #e5875f;
-  --category-transport: #5b9bf5;
-  --category-received: #9b7bf0;
-  --secondary-25: #2a1b12;
-  --secondary-100: #3d2618;
-  --secondary-300: #8a5636;
-  --secondary-500: #e5875f;
-  --blue-100: #0b2c40;
-  --canvas: #0c1019;
-  --segment-on: #364152;
-  --keypad-tray: #272a32;
-  --keypad-key: #364152;
-  --keypad-delete: #4b5565;
-  --success: #47cd89;
-  --today-red: #f97066;
+  --grey-200: var(--color-neutral-800);
+  --grey-300: var(--color-neutral-500);
+  --grey-400: var(--color-neutral-400);
+  --grey-500: var(--color-neutral-300);
+  --grey-700: var(--color-neutral-200);
+  --grey-800: var(--color-neutral-100);
+  --grey-900: var(--color-neutral-50);
+  --bg-1: var(--color-neutral-900);
+  --bg-2: var(--color-neutral-950);
+  --bg-3: var(--color-neutral-950);
+  --bg-4: var(--color-neutral-800);
+  --bg-white: var(--color-neutral-900);
+  --bd-0: var(--color-neutral-800);
+  --bd-1: var(--color-neutral-800);
+  --bd-2: var(--color-neutral-700);
+  --bd-3: var(--color-neutral-700);
+  --text-900: var(--color-neutral-50);
+  --text-700: var(--color-neutral-300);
+  --text-disabled: var(--color-neutral-500);
+  --brand-25: var(--color-brand-950);
+  --brand-50: var(--color-brand-900);
+  --brand-100: var(--color-brand-900);
+  --brand-200: var(--color-brand-800);
+  --brand-300: var(--color-brand-700);
+  --brand-400: var(--color-brand-600);
+  --brand-500: var(--color-brand-500);
+  --brand-600: var(--color-brand-400);
+  --brand-700: var(--color-brand-300);
+  --brand-800: var(--color-brand-200);
+  --brand-900: var(--color-brand-100);
+  --category-food: var(--color-peach-400);
+  --category-transport: var(--color-info-500);
+  --category-received: var(--color-violet-400);
+  --secondary-25: var(--color-peach-950);
+  --secondary-100: var(--color-peach-900);
+  --secondary-300: var(--color-peach-700);
+  --secondary-500: var(--color-peach-400);
+  --blue-100: var(--color-sky-950);
+  --canvas: var(--color-neutral-950);
+  --segment-on: var(--color-neutral-700);
+  --keypad-tray: var(--color-neutral-800);
+  --keypad-key: var(--color-neutral-700);
+  --keypad-delete: var(--color-neutral-600);
+  --success: var(--color-success-400);
+  --today-red: var(--color-error-400);
   --dark-2: rgb(0 0 0 / 10%);
   --dark-4: rgb(0 0 0 / 18%);
   --dark-6: rgb(255 255 255 / 6%);
   --dark-8: rgb(255 255 255 / 8%);
   --page-glow: linear-gradient(180deg, #13240c 0%, var(--canvas) 100%);
   /* Palettes lift a step on dark (iOS Tokens dark values). */
-  --bill-other: #697586; /* lighter slate so it shows on the dark canvas */
-  --bill-house-soft: #4a1036;
-  --bill-house-ink: #f670c7;
-  --bill-drop-soft: #0b2c40;
-  --bill-drop-ink: #4fb8f0;
-  --bill-gas-pump-soft: #0e3b33;
-  --bill-gas-pump-ink: #2ed3b7;
-  --bill-lightning-soft: #4a1e0a;
-  --bill-lightning-ink: #ff8a5c;
-  --bill-phone-soft: #1c3314;
-  --bill-phone-ink: #9cd472;
-  --bill-student-soft: #0f2a4d;
-  --bill-student-ink: #5b9bf5;
-  --bill-monitor-soft: #3d2618;
-  --bill-monitor-ink: #e5875f;
-  --bill-bell-soft: #1d2533;
-  --bill-bell-ink: #cdd5df;
-  --asset-growing: #fac515;
-  --asset-aside: #8b91f5;
-  --asset-owed: #f07a55;
-  --chart-gold-track: #3d3310;
-  --received-soft: #2a1f4d;
-  --danger: #f97066;
-  --danger-soft: #3f1512;
-  --warn-bg: #2b2006;
-  --warn-bd: #5c4210;
-  --warn-ink: #fdb022;
-  --life-family: #f670c7;
-  --life-self: #53b1fd;
+  --bill-other: var(--color-neutral-500); /* lighter slate so it shows on the dark canvas */
+  --bill-house-soft: var(--color-pink-950);
+  --bill-house-ink: var(--color-pink-400);
+  --bill-drop-soft: var(--color-sky-950);
+  --bill-drop-ink: var(--color-sky-400);
+  --bill-gas-pump-soft: var(--color-teal-950);
+  --bill-gas-pump-ink: var(--color-teal-400);
+  --bill-lightning-soft: var(--color-orange-950);
+  --bill-lightning-ink: var(--color-orange-400);
+  --bill-phone-soft: var(--color-brand-900);
+  --bill-phone-ink: var(--color-brand-300);
+  --bill-student-soft: var(--color-info-950);
+  --bill-student-ink: var(--color-info-500);
+  --bill-monitor-soft: var(--color-peach-900);
+  --bill-monitor-ink: var(--color-peach-400);
+  --bill-bell-soft: var(--color-neutral-800);
+  --bill-bell-ink: var(--color-neutral-300);
+  --asset-growing: var(--color-yellow-400);
+  --asset-aside: var(--color-indigo-400);
+  --asset-owed: var(--color-orange-500);
+  --chart-gold-track: var(--color-yellow-950);
+  --received-soft: var(--color-violet-950);
+  --danger: var(--color-error-400);
+  --danger-soft: var(--color-error-950);
+  --warn-bg: var(--color-warning-950);
+  --warn-bd: var(--color-warning-900);
+  --warn-ink: var(--color-warning-400);
+  --info: var(--color-info-400);
+  --info-soft: var(--color-info-950);
+  --info-ink: var(--color-info-300);
+  --life-family: var(--color-pink-400);
+  --life-self: var(--color-info-400);
   --life-family-bg: linear-gradient(135deg, #3d0f2e, #1e0a18);
   --life-self-bg: linear-gradient(135deg, #0b2545, #081526);
   color-scheme: dark;

@@ -298,7 +298,7 @@ private struct NetWorthBar: View {
         let net = assets - owed
         let whole = max(assets, 1)
         let netPct = Int((Double(max(net, 0)) / Double(whole) * 100).rounded())
-        let debtColor = Color(hex: 0xF97066)
+        let debtColor = Color(hex: Palette.error400)
         VStack(alignment: .leading, spacing: Space.s12) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Net worth").font(AppFont.main(14, .medium)).foregroundStyle(Tokens.text700)
@@ -467,10 +467,10 @@ private struct WorthChart: View {
                         if !hidden {
                             Text(AnalyticsView.compact(focus.value) + "đ")
                                 .font(AppFont.main(13, .semibold))
-                                .foregroundStyle(Color(hex: 0x0D121C))
+                                .foregroundStyle(Color(hex: Palette.neutral950))
                                 .padding(.horizontal, Space.s12)
                                 .frame(height: 30)
-                                .background(Color(hex: 0xA4DA7C), in: .capsule)
+                                .background(Color(hex: Palette.brand300), in: .capsule)
                         }
                     }
             }
@@ -571,7 +571,7 @@ struct AssetGlyph: View {
                 Text(icon.mark).font(AppFont.main(size * 0.8, .bold))
             }
         }
-        .foregroundStyle(icon == .gold ? Color(hex: 0x0D121C) : .white)
+        .foregroundStyle(icon == .gold ? Color(hex: Palette.neutral950) : .white)
     }
 }
 

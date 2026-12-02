@@ -20,7 +20,7 @@ const COLOURS: { group: string; items: { name: string; v: string }[] }[] = [
   { group: "Brand", items: swatch(["brand-50", "brand-100", "brand-200", "brand-300", "brand-400", "brand-500", "brand-600", "brand-700", "brand-800", "brand-900", "action"]) },
   { group: "Chữ", items: swatch(["text-900", "text-700", "grey-400", "grey-300", "on-dark", "on-dark-muted"]) },
   { group: "Viền", items: swatch(["bd-0", "bd-1", "bd-2"]) },
-  { group: "Ý nghĩa", items: swatch(["success", "today-red", "danger", "flow-out", "warn-ink", "category-food", "category-transport", "category-received"]) },
+  { group: "Ý nghĩa", items: swatch(["success", "today-red", "danger", "flow-out", "warn-ink", "info", "info-soft", "info-ink", "category-food", "category-transport", "category-received"]) },
 ]
 const PALETTES: { group: string; items: { name: string; v: string }[] }[] = [
   { group: "Ô bill", items: swatch(["bill-house", "bill-drop", "bill-gas-pump", "bill-lightning", "bill-phone", "bill-student", "bill-monitor", "bill-bell"]) },

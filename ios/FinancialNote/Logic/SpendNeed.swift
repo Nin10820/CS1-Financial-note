@@ -13,8 +13,8 @@ enum SpendNeed: String, CaseIterable, Identifiable {
     var color: Color {
         switch self {
         case .essential: Tokens.brand500
-        case .worthwhile: Color(hex: 0x2E90FA)
-        case .optional: Color(hex: 0x98A2B3)
+        case .worthwhile: Color(hex: Palette.info500)
+        case .optional: Color(hex: Palette.neutral400)
         }
     }
 
@@ -78,16 +78,16 @@ enum SpendKind: String, CaseIterable, Identifiable {
     var color: Color {
         switch self {
         case .food: Tokens.categoryFood
-        case .housing: Color(hex: 0x7A5AF8)
+        case .housing: Color(hex: Palette.violet500)
         case .transportation: Tokens.categoryTransport
-        case .health: Color(hex: 0xF04438)
-        case .education: Color(hex: 0x0BA5EC)
-        case .technology: Color(hex: 0x475467)
-        case .hobbies: Color(hex: 0xE0A100)
-        case .shopping: Color(hex: 0xEE46BC)
-        case .travel: Color(hex: 0x00BA90)
-        case .social: Color(hex: 0xFF8000)
-        case .subscriptions: Color(hex: 0x6172F3)
+        case .health: Color(hex: Palette.error500)
+        case .education: Color(hex: Palette.sky500)
+        case .technology: Color(hex: Palette.neutral600)
+        case .hobbies: Color(hex: Palette.yellow600)
+        case .shopping: Color(hex: Palette.pink500)
+        case .travel: Color(hex: Palette.teal500)
+        case .social: Color(hex: Palette.warning500)
+        case .subscriptions: Color(hex: Palette.indigo500)
         case .other: Tokens.grey400
         }
     }
@@ -203,11 +203,11 @@ enum IncomeKind: String, CaseIterable, Identifiable {
     var color: Color {
         switch self {
         case .salary: Tokens.brand500
-        case .business: Color(hex: 0xFF8000)
-        case .rental: Color(hex: 0x7A5AF8)
-        case .freelance: Color(hex: 0x00BA90)
-        case .interest: Color(hex: 0xE0A100)
-        case .paidBack: Color(hex: 0x2E90FA)
+        case .business: Color(hex: Palette.warning500)
+        case .rental: Color(hex: Palette.violet500)
+        case .freelance: Color(hex: Palette.teal500)
+        case .interest: Color(hex: Palette.yellow600)
+        case .paidBack: Color(hex: Palette.info500)
         case .other: Tokens.grey400
         }
     }

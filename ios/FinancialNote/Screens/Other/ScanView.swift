@@ -22,7 +22,7 @@ struct ScanView: View {
     var body: some View {
         VStack(spacing: Space.s16) {
             ZStack(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: 28).fill(Color(hex: 0x0D121C))
+                RoundedRectangle(cornerRadius: 28).fill(Color(hex: Palette.neutral950))
                 camera
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipShape(.rect(cornerRadius: 28))

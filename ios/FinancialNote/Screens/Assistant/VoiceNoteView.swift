@@ -114,9 +114,9 @@ private struct MovingGradient: View {
                     [0, 1], [0.5 + d(0.45, 5), 1], [1, 1],
                 ],
                 colors: [
-                    Color(hex: 0x3B6922), Color(hex: 0x5FA82F), Color(hex: 0x83C853),
-                    Color(hex: 0x4C8A26), Color(hex: 0x2C481F), Color(hex: 0x5FA82F),
-                    Color(hex: 0x1C3314), Color(hex: 0x3B6922), Color(hex: 0x364152),
+                    Color(hex: Palette.brand700), Color(hex: Palette.brand500), Color(hex: Palette.brand400),
+                    Color(hex: Palette.brand600), Color(hex: Palette.brand800), Color(hex: Palette.brand500),
+                    Color(hex: Palette.brand900), Color(hex: Palette.brand700), Color(hex: Palette.neutral700),
                 ])
                 .blur(radius: 30)
         }

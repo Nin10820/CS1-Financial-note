@@ -5,7 +5,7 @@ import SwiftUI
 struct CardGradient: View {
     var body: some View {
         LinearGradient(
-            colors: [Color(hex: 0x345824), Color(hex: 0x14270C)],
+            colors: [Color(hex: Palette.brand800), Color(hex: Palette.brand900)],
             // 136°: from the top-left corner down to the bottom-right.
             startPoint: UnitPoint(x: 0.14, y: 0),
             endPoint: UnitPoint(x: 0.86, y: 1))
@@ -35,7 +35,7 @@ extension View {
                     .clipShape(shape)
                     .allowsHitTesting(false)
             }
-            .overlay { shape.strokeBorder(Color(hex: 0x0D121C).opacity(0.64), lineWidth: 0.5).allowsHitTesting(false) }
+            .overlay { shape.strokeBorder(Color(hex: Palette.neutral950).opacity(0.64), lineWidth: 0.5).allowsHitTesting(false) }
     }
 
     /// A thin light edge on the inside (brighter at the top), like the Figma chips' inner shadow.
@@ -84,8 +84,8 @@ private struct RaisedCard: ViewModifier {
                                    .init(color: .white.opacity(0.05), location: 0.75),
                                    .init(color: .white.opacity(0.12), location: 1)]
                                 : [.init(color: .white, location: 0),
-                                   .init(color: Color(hex: 0x0D121C).opacity(0.05), location: 0.3),
-                                   .init(color: Color(hex: 0x0D121C).opacity(0.08), location: 1)],
+                                   .init(color: Color(hex: Palette.neutral950).opacity(0.05), location: 0.3),
+                                   .init(color: Color(hex: Palette.neutral950).opacity(0.08), location: 1)],
                             startPoint: .top, endPoint: .bottom),
                         lineWidth: 1)
                     .allowsHitTesting(false)

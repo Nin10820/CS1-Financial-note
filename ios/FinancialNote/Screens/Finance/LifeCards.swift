@@ -12,21 +12,21 @@ enum LifeTint {
 
     var accent: Color {
         switch self {
-        case .family: Color(light: 0xDD2590, dark: 0xF670C7)
-        case .yourself: Color(light: 0x1570EF, dark: 0x53B1FD)
-        case .lasting: Color(light: 0xB54708, dark: 0xFDB022)
-        case .everyday: Color(light: 0x0E9384, dark: 0x2ED3B7)
-        case .collection: Color(light: 0x4E5BA6, dark: 0x9EA5D1)
+        case .family: Color(light: Palette.pink600, dark: Palette.pink400)
+        case .yourself: Color(light: Palette.info600, dark: Palette.info400)
+        case .lasting: Color(light: Palette.warning700, dark: Palette.warning400)
+        case .everyday: Color(light: Palette.teal600, dark: Palette.teal400)
+        case .collection: Color(light: Palette.indigo700, dark: Palette.indigo300)
         }
     }
 
     var gradient: LinearGradient {
         let c: [Color] = switch self {
-        case .family: [Color(light: 0xFDF2FA, dark: 0x3D0F2E), Color(light: 0xFCE7F6, dark: 0x1E0A18)]
-        case .yourself: [Color(light: 0xEFF8FF, dark: 0x0B2545), Color(light: 0xD1E9FF, dark: 0x081526)]
-        case .lasting: [Color(light: 0xFFFAEB, dark: 0x3A2608), Color(light: 0xFEF0C7, dark: 0x1F1404)]
-        case .everyday: [Color(light: 0xF0FDF9, dark: 0x0A3029), Color(light: 0xCCFBEF, dark: 0x061A16)]
-        case .collection: [Color(light: 0xF8F9FC, dark: 0x1B1F36), Color(light: 0xEAECF5, dark: 0x10121F)]
+        case .family: [Color(light: Palette.pink50, dark: Palette.pink950), Color(light: Palette.pink100, dark: Palette.pink950)]
+        case .yourself: [Color(light: Palette.info50, dark: Palette.info950), Color(light: Palette.info100, dark: Palette.info950)]
+        case .lasting: [Color(light: Palette.warning50, dark: Palette.warning950), Color(light: Palette.warning100, dark: Palette.warning950)]
+        case .everyday: [Color(light: Palette.teal50, dark: Palette.teal950), Color(light: Palette.teal100, dark: Palette.teal950)]
+        case .collection: [Color(light: Palette.neutral50, dark: Palette.neutral800), Color(light: Palette.neutral200, dark: Palette.neutral950)]
         }
         return LinearGradient(colors: c, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
@@ -209,9 +209,9 @@ enum SelfMath {
 
         var color: Color {
             switch self {
-            case .learning: Color(hex: 0x2E90FA)
-            case .fitness: Color(hex: 0x0BA5EC)
-            case .health: Color(hex: 0x6172F3)
+            case .learning: Color(hex: Palette.info500)
+            case .fitness: Color(hex: Palette.sky500)
+            case .health: Color(hex: Palette.indigo500)
             }
         }
 

@@ -54,8 +54,8 @@ struct AnalyticsView: View {
     @State private var settingGoal = false
     @State private var goalDraft: Int?
 
-    static let orange = Color(hex: 0xFF8000)
-    static let green = Color(hex: 0x00AD00)
+    static let orange = Color(hex: Palette.warning500)
+    static let green = Color(hex: Palette.brand500)
 
     /// The month the cards look at.
     private var month: String { Month.of(period == .all ? today : anchor) }
@@ -641,11 +641,11 @@ struct AnalyticsView: View {
         let savedToday = saves.filter { $0.date == today }.reduce(0) { $0 + $1.amount }
         let leftToday = max(0, plan.dailyBudget - plan.spent(on: today))
         let share = plan.goal == 0 ? 0 : min(1, max(0, Double(putAside) / Double(plan.goal)))
-        let gold = Color(hex: 0xFFC400)
-        return AnalyticsCard(icon: .piggyBank, tile: Color(hex: 0xFFF9E6), tint: Color(hex: 0xE0A100), title: "Saving goal") {
+        let gold = Color(hex: Palette.yellow400)
+        return AnalyticsCard(icon: .piggyBank, tile: Color(hex: Palette.yellow50), tint: Color(hex: Palette.yellow600), title: "Saving goal") {
             HStack(spacing: Space.s20) {
                 ZStack {
-                    Circle().stroke(Color(hex: 0xFFF3C4), lineWidth: 14)
+                    Circle().stroke(Color(hex: Palette.yellow100), lineWidth: 14)
                     Circle().trim(from: 0, to: share)
                         .stroke(gold, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                         .rotationEffect(.degrees(-90))
@@ -691,7 +691,7 @@ struct AnalyticsView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(Space.s12)
-                .background(Color(hex: 0xFFF9E6), in: .rect(cornerRadius: Corner.c14))
+                .background(Color(hex: Palette.yellow50), in: .rect(cornerRadius: Corner.c14))
             }
             SavingDots(plan: plan, picked: period == .day ? anchor : nil, color: gold)
             HStack(alignment: .center, spacing: Space.s8) {
@@ -738,7 +738,7 @@ struct AnalyticsView: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.glassProminent)
-                    .tint(savedToday > 0 ? Tokens.brand600 : Color(hex: 0xE0A100))
+                    .tint(savedToday > 0 ? Tokens.brand600 : Color(hex: Palette.yellow600))
                     .disabled(savedToday == 0 && leftToday == 0)
                     .sensoryFeedback(.success, trigger: savedToday)
                     .accessibilityHint(savedToday > 0 ? "Takes back today's saving" : "Notes what's left of today's budget as saved")
@@ -760,7 +760,7 @@ struct AnalyticsView: View {
     private var biggest: some View {
         let top = monthOut.sorted { $0.amount > $1.amount }.prefix(4)
         let maxAmount = top.first?.amount ?? 1
-        let colors = [Color(hex: 0x00BA90), Color(hex: 0x00C900), Self.orange, Color(hex: 0xFF4D00)]
+        let colors = [Color(hex: Palette.teal500), Color(hex: Palette.brand400), Self.orange, Color(hex: Palette.orange600)]
         return AnalyticsCard(icon: .receipt, tile: Self.orange.opacity(0.06), tint: Self.orange, title: "Biggest spends") {
             if top.isEmpty { Text("No spending yet").font(AppFont.main(14)).foregroundStyle(Tokens.grey400) }
             ForEach(Array(top.enumerated()), id: \.element.id) { i, e in
@@ -821,10 +821,10 @@ struct AnalyticsView: View {
         switch c {
         case .food: Tokens.categoryFood
         case .transport: Tokens.categoryTransport
-        case .shopping: Color(hex: 0xFFC400)
-        case .bills: Color(hex: 0x00C900)
+        case .shopping: Color(hex: Palette.yellow400)
+        case .bills: Color(hex: Palette.brand400)
         case .received: Tokens.categoryReceived
-        case .other: Color(hex: 0x00BA90)
+        case .other: Color(hex: Palette.teal500)
         }
     }
 }
@@ -857,7 +857,7 @@ private struct AnalyticsCard<Content: View>: View {
         .padding(Space.s20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Tokens.bgWhite, in: .rect(cornerRadius: 30))
-        .shadow(color: Color(hex: 0x1A1A1A).opacity(0.04), radius: 9, y: 5)
+        .shadow(color: Color(hex: Palette.black).opacity(0.04), radius: 9, y: 5)
     }
 }
 
@@ -887,7 +887,7 @@ private struct BigNumber: View {
                         .foregroundStyle(good ? Tokens.success : Tokens.text700)
                         .padding(.horizontal, Space.s8)
                         .frame(height: 24)
-                        .background(good ? Color(hex: 0xF6FEFC) : Tokens.bg4, in: .capsule)
+                        .background(good ? Color(hex: Palette.teal50) : Tokens.bg4, in: .capsule)
                 }
             }
             if change != nil {
@@ -937,7 +937,7 @@ struct Tooltip: View {
         .padding(.horizontal, Space.s12)
         .padding(.vertical, Space.s8)
         .background(Tokens.bgWhite, in: .rect(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0x0D121C).opacity(0.04)))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: Palette.neutral950).opacity(0.04)))
         .shadow(color: .black.opacity(0.06), radius: 6, y: 5)
     }
 }
@@ -958,8 +958,8 @@ enum MoneySeries: String, CaseIterable, Identifiable {
     var color: Color {
         switch self {
         case .income: Tokens.brand500
-        case .expenses: Color(hex: 0xFF8000)
-        case .kept: Color(hex: 0x2E90FA)
+        case .expenses: Color(hex: Palette.warning500)
+        case .kept: Color(hex: Palette.info500)
         }
     }
 }
@@ -1031,13 +1031,13 @@ private struct NeedDetail: View {
             }
             if let tip = tip(byName.first) {
                 HStack(alignment: .top, spacing: Space.s8) {
-                    AppIcon(.lightbulb, size: 18).foregroundStyle(Color(hex: 0xE0A100))
+                    AppIcon(.lightbulb, size: 18).foregroundStyle(Color(hex: Palette.yellow600))
                     Text(tip).font(AppFont.main(14)).foregroundStyle(Tokens.text700)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(Space.s12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(hex: 0xFFF9E6), in: .rect(cornerRadius: Corner.c14))
+                .background(Color(hex: Palette.yellow50), in: .rect(cornerRadius: Corner.c14))
             }
         }
     }

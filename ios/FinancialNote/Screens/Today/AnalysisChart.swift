@@ -361,7 +361,7 @@ struct LightFlowFilter: View {
                 .padding(Space.s4)
                 .background(Tokens.bg4, in: .rect(cornerRadius: Corner.c14))
             HStack(spacing: 0) {
-                chip(.out) { amount(out, sign: .minusCircle, tint: Color(hex: 0xE5562A)) }
+                chip(.out) { amount(out, sign: .minusCircle, tint: Color(hex: Palette.orange600)) }
                 chip(.in) { amount(incoming, sign: .plusCircle, tint: Tokens.brand400) }
             }
             .padding(Space.s4)
@@ -418,7 +418,7 @@ struct FlowColumn: View {
 
     var body: some View {
         VStack(spacing: 2) {
-            row(.out, out, sign: .minusCircle, tint: Color(hex: 0xE5562A))
+            row(.out, out, sign: .minusCircle, tint: Color(hex: Palette.orange600))
             row(.in, incoming, sign: .plusCircle, tint: Tokens.brand400)
         }
         .padding(3)

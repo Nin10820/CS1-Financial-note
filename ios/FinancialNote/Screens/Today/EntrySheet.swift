@@ -370,7 +370,7 @@ struct EntrySheet: View {
                 confirmDelete = true
             } label: {
                 Image(systemName: "trash")
-                    .foregroundStyle(Color(light: 0xD92D20, dark: 0xF97066))
+                    .foregroundStyle(Color(light: Palette.error600, dark: Palette.error400))
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(.glass)
@@ -396,7 +396,7 @@ struct EntrySheet: View {
 
     private func row<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
         HStack {
-            Text(label).font(AppFont.body(.medium)).foregroundStyle(Color(light: 0x202939, dark: 0xE3E8EF))
+            Text(label).font(AppFont.body(.medium)).foregroundStyle(Color(light: Palette.neutral800, dark: Palette.neutral200))
             Spacer()
             content()
         }

@@ -3,7 +3,7 @@ import tokensCss from "../styles/tokens.css?raw"
 /*
  * The colour ramps behind the tokens, read straight from styles/tokens.css, in two groups:
  * - Info: the interface — brand, neutrals, success / danger / warning, category labels.
- * - Data: charts and categories — debt, spend kinds, assets, bills, tags… grouped by hue.
+ * - Data: charts and categories — debt, spend kinds, assets, bills, tags… grouped by palette family.
  * Each step says which tokens use it in light (☀) and dark (☾); a token no screen uses is flagged.
  */
 
@@ -16,9 +16,12 @@ const INFO: { name: string; match: RegExp }[] = [
   { name: "Success", match: /^success$/ },
   { name: "Danger · Red", match: /^(today-red|danger|danger-soft|text-error|flow-out)$/ },
   { name: "Warning · Amber", match: /^warn-\w+$/ },
+  { name: "Info · Blue", match: /^info(-\w+)?$/ },
   { name: "Category labels", match: /^(category-\w+|secondary-\d+|received-soft|blue-\d+)$/ },
 ]
 const DATA = /^(chart|debt|kind|need|asset|bill|tag|life|self|loan)-/
+/** Tokens set up ahead of the screens that will use them: shown as normal swatches. */
+const READY = /^info(-\w+)?$/
 
 function read(block: string) {
   const out: Record<string, string> = {}
@@ -54,28 +57,20 @@ function lightness(hex: string) {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 }
 
-/** The hue family a data colour belongs to. */
-function hueName(hex: string) {
-  const [r, g, b] = rgb(hex).map((x) => x / 255)
-  const max = Math.max(r, g, b)
-  const min = Math.min(r, g, b)
-  if (max - min < 0.12) return "Grey"
-  let h = 0
-  if (max === r) h = ((g - b) / (max - min)) % 6
-  else if (max === g) h = (b - r) / (max - min) + 2
-  else h = (r - g) / (max - min) + 4
-  h = (h * 60 + 360) % 360
-  if (h < 15 || h >= 340) return "Red"
-  if (h < 40) return "Orange"
-  if (h < 60) return "Amber"
-  if (h < 140) return "Green"
-  if (h < 185) return "Teal"
-  if (h < 225) return "Blue"
-  if (h < 255) return "Indigo"
-  if (h < 290) return "Violet"
-  return "Pink"
+/** The palette family a token is built from (tokens point at --color-<family>-<step>). */
+function family(name: string): string | null {
+  let v: string | undefined = LIGHT[name]
+  for (let i = 0; i < 6 && v?.startsWith("var(--"); i++) {
+    const n = v.slice(6, v.indexOf(")"))
+    if (n === "color-white" || n === "color-black") return "neutral"
+    const m = /^color-([a-z]+)-\d+$/.exec(n)
+    if (m) return m[1]
+    v = LIGHT[n]
+  }
+  return null
 }
-const HUES = ["Red", "Orange", "Amber", "Green", "Teal", "Blue", "Indigo", "Violet", "Pink", "Grey"]
+const FAMILIES = ["error", "orange", "peach", "warning", "yellow", "success", "teal", "sky", "info", "indigo", "violet", "pink", "brand", "neutral"]
+const title = (f: string) => f[0].toUpperCase() + f.slice(1)
 
 function build(names: string[], used: Set<string>) {
   const steps = new Map<string, Step>()
@@ -85,7 +80,7 @@ function build(names: string[], used: Set<string>) {
       if (!hex) continue
       const s = steps.get(hex) ?? { hex, light: [], dark: [], unused: [] }
       ;(dark ? s.dark : s.light).push(n)
-      if (!used.has(n) && !s.unused.includes(n)) s.unused.push(n)
+      if (!used.has(n) && !READY.test(n) && !s.unused.includes(n)) s.unused.push(n)
       steps.set(hex, s)
     }
   return [...steps.values()].sort((a, b) => lightness(b.hex) - lightness(a.hex))
@@ -107,11 +102,11 @@ export function ramps(used: Set<string>): { info: Ramp[]; data: Ramp[] } {
   const dataNames = names.filter((n) => DATA.test(n))
   const byHue = new Map<string, string[]>()
   for (const n of dataNames) {
-    const hex = resolve(n, false)
-    if (!hex) continue
-    const h = hueName(hex)
-    byHue.set(h, [...(byHue.get(h) ?? []), n])
+    const f = family(n)
+    if (!f) continue
+    byHue.set(f, [...(byHue.get(f) ?? []), n])
   }
-  const data = HUES.filter((h) => byHue.has(h)).map((h) => ({ name: `Data · ${h}`, steps: build(byHue.get(h)!, used) }))
+  const order = [...FAMILIES, ...[...byHue.keys()].filter((f) => !FAMILIES.includes(f))]
+  const data = order.filter((f) => byHue.has(f)).map((f) => ({ name: `Data · ${title(f)}`, steps: build(byHue.get(f)!, used) }))
   return { info, data }
 }

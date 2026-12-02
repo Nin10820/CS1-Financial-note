@@ -151,7 +151,7 @@ struct Avatar: View {
             .font(AppFont.main(size * 0.36, .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(Color(hex: 0xE5562A), in: .circle)
+            .background(Color(hex: Palette.orange600), in: .circle)
             .overlay(Circle().strokeBorder(Tokens.brand400, lineWidth: 2))
             .accessibilityHidden(true)
     }
@@ -464,7 +464,7 @@ private struct AboutView: View {
                         .foregroundStyle(.white)
                 }
                 .padding(.vertical, Space.s8)
-                .listRowBackground(Color(hex: 0x0D121C))
+                .listRowBackground(Color(hex: Palette.neutral950))
             }
             Section("This app does not") {
                 sub("Hold or move your money", "63% don't want an app spending for them")

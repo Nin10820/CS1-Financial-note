@@ -244,7 +244,7 @@ struct PeriodStrip: View {
                     .fill(Color.white.opacity(0.12))
                     .overlay(RoundedRectangle(cornerRadius: Corner.c16, style: .continuous).fill(Tokens.brand300.opacity(0.1)))
                     .overlay(RoundedRectangle(cornerRadius: Corner.c16, style: .continuous).strokeBorder(Tokens.brand300, lineWidth: 0.5))
-                    .shadow(color: Color(hex: 0x0D121C).opacity(0.04), radius: 4, y: 2)
+                    .shadow(color: Color(hex: Palette.neutral950).opacity(0.04), radius: 4, y: 2)
             }
         }
         .opacity(future ? 0.5 : 1)

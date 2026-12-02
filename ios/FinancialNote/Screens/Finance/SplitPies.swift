@@ -91,8 +91,8 @@ struct DebtPie: View {
 
     /// What's owed, by source: each installment left, then each family member with interest.
     static func debts(bills: [Bill], loans: [FamilyLoan], today: String) -> [(name: String, sum: Int, color: Color)] {
-        let palette = [Color(hex: 0xF97066), Color(hex: 0xFDB022), Color(hex: 0x7A5AF8), Color(hex: 0x2E90FA),
-                       Color(hex: 0x00BA90), Color(hex: 0xEE46BC)]
+        let palette = [Color(hex: Palette.error400), Color(hex: Palette.warning400), Color(hex: Palette.violet500), Color(hex: Palette.info500),
+                       Color(hex: Palette.teal500), Color(hex: Palette.pink500)]
         let rows = FinanceText.debt(bills).rows.map { ($0.bill.name, $0.owe) }
             + LoanMath.people(loans, today: today).filter { $0.owed > 0 }.map { ($0.who, $0.owed) }
         return rows.sorted { $0.1 > $1.1 }.enumerated().map { i, r in (r.0, r.1, palette[i % palette.count]) }

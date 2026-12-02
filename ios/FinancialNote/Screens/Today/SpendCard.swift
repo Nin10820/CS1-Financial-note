@@ -68,7 +68,7 @@ struct SpendCard: View {
                 .innerEdge(cornerRadius: Corner.c14, top: 0.14, bottom: 0.06)
 
                 HStack(spacing: 0) {
-                    chip(.out) { amount(out, sign: .minusCircle, tint: Color(hex: 0xE5562A)) }
+                    chip(.out) { amount(out, sign: .minusCircle, tint: Color(hex: Palette.orange600)) }
                     chip(.in) { amount(incoming, sign: .plusCircle, tint: Tokens.brand400) }
                 }
                 .padding(Space.s4)

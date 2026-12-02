@@ -39,12 +39,12 @@ struct DepositDots: View {
     /// Less than the plan, about the plan, more than the plan: three greens far apart in lightness,
     /// so each step reads at a glance. On dark they brighten; on light they deepen.
     static let greens: [Color] = [
-        Color(light: 0xB9E09A, dark: 0x2F5A1C),
-        Color(light: 0x5FA82F, dark: 0x6DB83B),
-        Color(light: 0x24480F, dark: 0xCDEFB0),
+        Color(light: Palette.brand200, dark: Palette.brand700),
+        Color(light: Palette.brand500, dark: Palette.brand500),
+        Color(light: Palette.brand800, dark: Palette.brand200),
     ]
     /// A month with nothing put in: a quiet filled square, not a ring.
-    static let empty = Color(light: 0xE9ECF0, dark: 0x2B2F36)
+    static let empty = Color(light: Palette.neutral100, dark: Palette.neutral800)
     private static let names = ["Less", "On plan", "More"]
 
     var body: some View {

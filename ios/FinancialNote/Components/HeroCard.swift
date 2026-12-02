@@ -104,8 +104,8 @@ struct HeroLeader: View {
 
     private var dot: some View {
         Circle()
-            .fill(filled ? Color(hex: 0x83C853) : .clear)
-            .strokeBorder(Color(hex: 0x83C853), lineWidth: 1.5)
+            .fill(filled ? Color(hex: Palette.brand400) : .clear)
+            .strokeBorder(Color(hex: Palette.brand400), lineWidth: 1.5)
             .frame(width: 8, height: 8)
     }
 

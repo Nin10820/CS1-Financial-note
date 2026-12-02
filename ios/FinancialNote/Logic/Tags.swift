@@ -13,18 +13,18 @@ nonisolated enum Tags {
     }
 
     static let defaults: [Info] = [
-        Info(name: "Food", symbol: "fork.knife", fill: 0xF8EADC, fillDark: 0x5A3420, whiteText: false),
-        Info(name: "Drinks", symbol: "cup.and.saucer.fill", fill: 0xBDE7FA, fillDark: 0x0B4A68, whiteText: false),
-        Info(name: "Public Transit", symbol: "bus.fill", fill: 0xCCFBEF, fillDark: 0x0E3B33, whiteText: false),
-        Info(name: "Health", symbol: "heart.fill", fill: 0xC11574, fillDark: 0xC11574, whiteText: true),
-        Info(name: "Housing", symbol: "house.fill", fill: 0xE0EAFF, fillDark: 0x1E2250, whiteText: false),
-        Info(name: "Education", symbol: "graduationcap.fill", fill: 0xC7D7FE, fillDark: 0x2D3A8C, whiteText: false),
-        Info(name: "Snacks", symbol: "birthday.cake.fill", fill: 0xB42318, fillDark: 0xB42318, whiteText: true),
-        Info(name: "Gas", symbol: "fuelpump.fill", fill: 0xFFE6D5, fillDark: 0x4A1E0A, whiteText: false),
-        Info(name: "Shopping", symbol: "bag.fill", fill: 0xFCE7F6, fillDark: 0x5C1A4A, whiteText: false),
-        Info(name: "Internet & Phone", symbol: "wifi", fill: 0xE2F4D3, fillDark: 0x1C3314, whiteText: false),
-        Info(name: "Clothing", symbol: "tshirt.fill", fill: 0xFEF0C7, fillDark: 0x4E3A06, whiteText: false),
-        Info(name: "Medical", symbol: "cross.case.fill", fill: 0xFEE4E2, fillDark: 0x55160C, whiteText: false),
+        Info(name: "Food", symbol: "fork.knife", fill: Palette.peach100, fillDark: Palette.peach800, whiteText: false),
+        Info(name: "Drinks", symbol: "cup.and.saucer.fill", fill: Palette.sky200, fillDark: Palette.sky900, whiteText: false),
+        Info(name: "Public Transit", symbol: "bus.fill", fill: Palette.teal100, fillDark: Palette.teal950, whiteText: false),
+        Info(name: "Health", symbol: "heart.fill", fill: Palette.pink700, fillDark: Palette.pink700, whiteText: true),
+        Info(name: "Housing", symbol: "house.fill", fill: Palette.indigo100, fillDark: Palette.indigo950, whiteText: false),
+        Info(name: "Education", symbol: "graduationcap.fill", fill: Palette.indigo200, fillDark: Palette.indigo900, whiteText: false),
+        Info(name: "Snacks", symbol: "birthday.cake.fill", fill: Palette.error700, fillDark: Palette.error700, whiteText: true),
+        Info(name: "Gas", symbol: "fuelpump.fill", fill: Palette.orange100, fillDark: Palette.orange950, whiteText: false),
+        Info(name: "Shopping", symbol: "bag.fill", fill: Palette.pink100, fillDark: Palette.pink950, whiteText: false),
+        Info(name: "Internet & Phone", symbol: "wifi", fill: Palette.brand100, fillDark: Palette.brand900, whiteText: false),
+        Info(name: "Clothing", symbol: "tshirt.fill", fill: Palette.warning100, fillDark: Palette.warning900, whiteText: false),
+        Info(name: "Medical", symbol: "cross.case.fill", fill: Palette.error100, fillDark: Palette.error950, whiteText: false),
     ]
 
     static func info(_ name: String) -> Info? { defaults.first { $0.name == name } }

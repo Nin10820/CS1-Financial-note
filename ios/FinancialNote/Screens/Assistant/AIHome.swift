@@ -18,9 +18,9 @@ struct AIHome: View {
                         ShortcutCard(title: "Talk With AI", subtitle: "Say what you spent",
                                      symbol: "waveform", colors: [Tokens.brand300, Tokens.brand100], action: onTalk)
                         ShortcutCard(title: LocalAnswers.Ask.week.title, subtitle: nil,
-                                     symbol: "calendar", colors: [Color(hex: 0xBDE7FA), Tokens.bg4]) { onAsk(.week) }
+                                     symbol: "calendar", colors: [Color(hex: Palette.sky200), Tokens.bg4]) { onAsk(.week) }
                         ShortcutCard(title: LocalAnswers.Ask.month.title, subtitle: nil,
-                                     symbol: "chart.bar.fill", colors: [Color(hex: 0xA4DA7C), Color(hex: 0xF8C9C0)]) { onAsk(.month) }
+                                     symbol: "chart.bar.fill", colors: [Color(hex: Palette.brand300), Color(hex: Palette.error200)]) { onAsk(.month) }
                     }
                     .padding(.horizontal, Space.s20)
                 }
