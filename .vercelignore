@@ -1,1 +1,4 @@
+# The web app builds from src/ and public/ only. The iOS app and the case study
+# (with its videos) live in the same repo but aren't uploaded to Vercel.
 ios/
+docs/
