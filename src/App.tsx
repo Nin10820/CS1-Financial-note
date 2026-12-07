@@ -61,7 +61,7 @@ export default function App() {
   );
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [addAsset, setAddAsset] = useState<{ n: number; mode: "new" | "note" }>({ n: 0, mode: "new" });
+  const [addAsset, setAddAsset] = useState<{ n: number; mode: "new" | "note" | "belonging" }>({ n: 0, mode: "new" });
 
   const close = useCallback(() => setOverlay(null), []);
   // Gold, foreign money and coins follow today's price: on open, when the connection returns,
@@ -234,6 +234,12 @@ export default function App() {
             depositPlans={store.prefs.depositPlans ?? {}}
             onDepositPlans={(depositPlans) => store.setPrefs({ depositPlans })}
             savingGoal={store.prefs.savingGoal ?? 0}
+            belongings={store.belongings}
+            countBelongings={!!store.prefs.countBelongings}
+            onCountBelongings={(countBelongings) => store.setPrefs({ countBelongings })}
+            onAddBelonging={store.addBelonging}
+            onUpdateBelonging={store.updateBelonging}
+            onRemoveBelonging={store.removeBelonging}
             onProfile={() => setOverlay({ kind: "profile" })}
           />
         </Suspense>
@@ -264,6 +270,7 @@ export default function App() {
             tab === "finance"
               ? [
                   { icon: "plus", label: "New asset", onClick: () => (setMenuOpen(false), setAddAsset((a) => ({ n: a.n + 1, mode: "new" }))) },
+                  { icon: "shopping-bag", label: "Belonging", onClick: () => (setMenuOpen(false), setAddAsset((a) => ({ n: a.n + 1, mode: "belonging" }))) },
                   { icon: "note", label: "Quick note", onClick: () => (setMenuOpen(false), setAddAsset((a) => ({ n: a.n + 1, mode: "note" }))) },
                 ]
               : undefined

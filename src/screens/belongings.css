@@ -1,0 +1,573 @@
+/* Things you own — the iPhone app's Belongings (ios/FinancialNote/Screens/Finance/BelongingSheet.swift). */
+
+.bl-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+.bl-cards__sum {
+  color: var(--text-700);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-s);
+}
+.bl-foot {
+  padding: 0 var(--sp-4);
+}
+.bl-empty {
+  padding: var(--sp-16) 0;
+}
+
+/* Overview: one wide tinted card per group. */
+.life--lasting {
+  --life: var(--life-lasting);
+  background: var(--life-lasting-bg);
+}
+.life--everyday {
+  --life: var(--life-everyday);
+  background: var(--life-everyday-bg);
+}
+.life--collection {
+  --life: var(--life-collection);
+  background: var(--life-collection-bg);
+}
+.life-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--sp-12) var(--sp-16);
+  border: 0;
+  border-radius: var(--corner-20);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--life) 25%, transparent);
+  color: inherit;
+  text-align: left;
+}
+.life-row__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--white);
+}
+.life-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.life-row__title {
+  font-size: var(--fs-15);
+  font-weight: var(--weight-s);
+  line-height: 20px;
+}
+.life-row__sub {
+  overflow: hidden;
+  color: var(--text-700);
+  font-size: var(--fs-12);
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.life-row__amount {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--text-900);
+  font-family: var(--font-heading);
+  font-size: var(--fs-18);
+  font-weight: var(--weight-s);
+}
+.life-row__amount small {
+  color: var(--grey-400);
+  font-weight: 400;
+}
+.life-row__none {
+  flex-shrink: 0;
+  color: var(--grey-400);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-m);
+}
+
+/* "Your value · Quick sale" */
+.bl-totals {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-12) 0;
+}
+.bl-totals--card {
+  padding: var(--sp-16);
+  border-radius: var(--corner-20);
+  background: var(--card);
+}
+.bl-totals > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bl-totals__right {
+  align-items: flex-end;
+}
+.bl-totals small {
+  color: var(--grey-400);
+  font-size: var(--fs-12);
+}
+.bl-totals b {
+  color: var(--text-900);
+  font-family: var(--font-heading);
+  font-size: var(--fs-16);
+  font-weight: var(--weight-s);
+}
+.bl-totals b.is-muted {
+  color: var(--text-700);
+}
+.bl-totals + .k-row::before {
+  left: 0;
+}
+
+/* Rows: the picture or tile, with a stack mark on a collection. */
+.bl-thumb {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+.bl-thumb__img {
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  border-radius: var(--corner-8);
+  background: #fff;
+  object-fit: contain;
+}
+.bl-thumb__stack {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--belonging);
+}
+.bl-sold {
+  opacity: 0.6;
+}
+
+/* Text buttons: "+ Add", "Edit", "Add a piece" (no border, like Sync). */
+.bl-textbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-600);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-s);
+}
+.bl-textbtn--left {
+  align-self: flex-start;
+  padding: 0 var(--sp-4);
+}
+
+/* A collection's pieces, two to a row. */
+.bl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+}
+.bl-piece {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+  padding: var(--sp-12);
+  border: 0;
+  border-radius: var(--corner-16);
+  background: var(--card);
+  color: inherit;
+  text-align: left;
+}
+.bl-piece__pic {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  border-radius: var(--corner-12);
+  background: #fff;
+}
+.bl-piece__pic img {
+  max-width: 100%;
+  max-height: 100%;
+  padding: var(--sp-8);
+  object-fit: contain;
+}
+.bl-piece__name {
+  display: -webkit-box;
+  min-height: 40px;
+  overflow: hidden;
+  color: var(--text-900);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-s);
+  line-height: 20px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.bl-piece__line {
+  margin-top: calc(var(--sp-8) * -1 + 2px);
+  overflow: hidden;
+  color: var(--grey-400);
+  font-size: var(--fs-12);
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bl-piece__nums {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  white-space: nowrap;
+}
+.bl-piece__nums b {
+  color: var(--text-900);
+  font-family: var(--font-heading);
+  font-size: var(--fs-16);
+  font-weight: var(--weight-s);
+}
+.bl-piece__nums b.is-muted {
+  color: var(--grey-400);
+}
+.bl-piece__nums small {
+  overflow: hidden;
+  color: var(--grey-400);
+  font-size: var(--fs-12);
+  text-overflow: ellipsis;
+}
+
+/* Sheets */
+.bl-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  padding: var(--sp-8) var(--sp-16) calc(var(--sp-24) + env(safe-area-inset-bottom));
+}
+.bl-hint {
+  margin: 0;
+  padding: 0 var(--sp-4);
+  color: var(--grey-400);
+  font-size: var(--fs-12);
+  line-height: 16px;
+}
+.bl-card {
+  padding: 0 var(--sp-16);
+  border-radius: var(--corner-16);
+  background: var(--card);
+}
+.bl-card:empty {
+  display: none;
+}
+.bl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  min-height: 52px;
+}
+.bl-row + .bl-row {
+  border-top: 0.5px solid var(--bd-0);
+}
+.bl-row__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-900);
+  font-size: var(--fs-16);
+}
+.bl-row__title small {
+  color: var(--grey-400);
+  font-size: var(--fs-12);
+}
+.bl-row:has(.bl-row__title small) {
+  min-height: 60px;
+}
+.bl-text,
+.bl-money input,
+.bl-select,
+.bl-date {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-700);
+  font: inherit;
+  font-size: var(--fs-14);
+  text-align: right;
+}
+.bl-text {
+  flex: 1;
+}
+.bl-text::placeholder,
+.bl-money input::placeholder {
+  color: var(--grey-400);
+}
+.bl-select {
+  max-width: 60%;
+  text-align-last: right;
+  cursor: pointer;
+}
+.bl-money {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  color: var(--text-700);
+  font-size: var(--fs-14);
+}
+.bl-money input {
+  width: 100%;
+}
+.bl-figure {
+  color: var(--text-900);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-s);
+}
+.bl-figure--muted {
+  color: var(--text-700);
+}
+.bl-note {
+  display: block;
+  width: 100%;
+  padding: var(--sp-16) 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-900);
+  font: inherit;
+  font-size: var(--fs-14);
+  resize: vertical;
+}
+
+/* The big number: "Your value" over "1,350,000,000 đ". */
+.bl-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-8) 0;
+}
+.bl-amount > span:first-child {
+  color: var(--grey-400);
+  font-size: var(--fs-16);
+  font-weight: var(--weight-m);
+}
+.bl-amount__field {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--sp-6);
+  max-width: 100%;
+}
+.bl-amount__field input {
+  min-width: 1ch;
+  max-width: 100%;
+  field-sizing: content;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-900);
+  font-family: var(--font-heading);
+  font-size: var(--fs-40, 40px);
+  font-weight: var(--weight-m);
+  text-align: center;
+}
+.bl-amount__field input::placeholder {
+  color: var(--grey-300);
+}
+.bl-amount__field input:focus {
+  box-shadow: 0 2px 0 var(--brand-500);
+}
+.bl-amount__field small {
+  color: var(--grey-400);
+  font-size: var(--fs-28);
+}
+
+/* Name, with the kind as its round tile (tap it to change the kind). */
+.bl-name {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-8) var(--sp-12) var(--sp-8) var(--sp-16);
+}
+.bl-name input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-900);
+  font-family: var(--font-heading);
+  font-size: var(--fs-18);
+}
+.bl-kindpick {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+.bl-kindpick select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.bl-kindpick:focus-within .k-tile {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+.bl-pic {
+  display: grid;
+  place-items: center;
+  padding: var(--sp-12);
+  background: #fff;
+}
+.bl-pic img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
+/* Lego set search */
+.bl-search__field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  min-height: 48px;
+  color: var(--grey-400);
+}
+.bl-search__field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-900);
+  font-size: var(--fs-16);
+}
+.bl-search__clear {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-4);
+  color: var(--grey-400);
+}
+.bl-search__hit {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-top: 0.5px solid var(--bd-0);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.bl-search__none {
+  min-height: 44px;
+  margin: 0;
+  padding-top: var(--sp-12);
+  border-top: 0.5px solid var(--bd-0);
+}
+
+/* Start a collection */
+.bl-kind {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  padding: var(--sp-16);
+  border-radius: var(--corner-20);
+  background: var(--card);
+}
+.bl-kind__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.bl-kind__brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-8);
+}
+/* A 32px grey pill inside a 44px tap target. */
+.bl-chip {
+  position: relative;
+  z-index: 0;
+  min-height: 44px;
+  padding: 0 var(--sp-12);
+  border: 0;
+  background: none;
+  color: var(--text-700);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-m);
+}
+.bl-chip::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border-radius: var(--rounded);
+  background: var(--bg-4);
+}
+
+.bl-delete {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-m);
+}
+.bl-confirm {
+  padding: var(--sp-16);
+  text-align: center;
+}
+.bl-confirm p {
+  margin: 0 0 var(--sp-12);
+  color: var(--text-900);
+  font-size: var(--fs-15);
+  font-weight: var(--weight-s);
+}
+.bl-confirm div {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-8);
+}
+.bl-danger {
+  background: var(--danger);
+}

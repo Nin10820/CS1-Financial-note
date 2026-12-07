@@ -11,11 +11,21 @@ import NumberSheet from "./NumberSheet"
 import { kindOf, loanPeople, loansOwed, putInOf, shares, type Asset, type AssetKind, type AssetMove, type AssetMoveKind, type CareGift, type FamilyLoan, type WorthPoint } from "../lib/assets"
 import { dueIn, monthSummary, ym, type Bill } from "../lib/bills"
 import type { Entry } from "../lib/store"
-import { AddAssetSheet, AddLoanSheet, AssetDetail, AssetImportSheet, DebtHistorySheet, AssetHistorySheet, FamilyPage, LifeCard, LoanPersonSheet, QuickMoveSheet, RevealPage, YourselfPage, selfLines, sinceText } from "./FinancePages"
+import { AddAssetSheet, AddLoanSheet, AssetDetail, AssetImportSheet, DebtHistorySheet, AssetHistorySheet, FamilyPage, LifeCard, LoanPersonSheet, QuickMoveSheet, RevealPage, SubPage, YourselfPage, selfLines, sinceText } from "./FinancePages"
+import { BelongingCards, BelongingGroupBody, BelongingSheet, BelongingsList, CollectionBody, CollectionStartSheet, type BelongingSheetID } from "./Belongings"
+import { groupInfo, groupOf, total as belongingsTotal, type Belonging, type BelongingGroup } from "../lib/belongings"
 import "./finance.css"
 
 type View = "overview" | "total" | "debt"
-type Route = { kind: "family" } | { kind: "yourself" } | { kind: "asset"; id: string } | null
+type Route =
+  | { kind: "family" }
+  | { kind: "yourself" }
+  | { kind: "asset"; id: string }
+  /** One of Overview's Things you own cards. */
+  | { kind: "things"; group: BelongingGroup }
+  /** A collection's pieces; back goes to the card it was opened from. */
+  | { kind: "collection"; id: string; from?: BelongingGroup }
+  | null
 type Range = 6 | 12 | 36 | 0
 const RANGES: { value: Range; label: string; short: string }[] = [
   { value: 6, label: "Last 6 months", short: "6 months" },
@@ -44,6 +54,13 @@ export type FinanceActions = {
   depositPlans: Record<string, number>
   onDepositPlans: (p: Record<string, number>) => void
   savingGoal: number
+  /** Things you own (land, a watch, Lego…), kept apart from assets unless counted in. */
+  belongings: Belonging[]
+  countBelongings: boolean
+  onCountBelongings: (on: boolean) => void
+  onAddBelonging: (b: Belonging) => void
+  onUpdateBelonging: (id: string, patch: Partial<Belonging>) => void
+  onRemoveBelonging: (id: string) => void
 }
 
 /** Installments still owed: per bill, how many paid and what's left. */
@@ -108,8 +125,8 @@ export default function Finance({
   birthYear?: number
   hidden: boolean
   onToggleHidden: () => void
-  /** Goes up by one each time the tab bar's + menu asks for New asset or Quick note. */
-  addRequest: { n: number; mode: "new" | "note" }
+  /** Goes up by one each time the tab bar's + menu asks for New asset, Belonging or Quick note. */
+  addRequest: { n: number; mode: "new" | "note" | "belonging" }
 } & FinanceActions) {
   const today = todayIso()
   const [view, setView] = useState<View>("overview")
@@ -118,12 +135,15 @@ export default function Finance({
   const [menu, setMenu] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const seenAdd = useRef(addRequest.n)
+  const [sheet, setSheet] = useState<BelongingSheetID | null>(null)
+  const [starting, setStarting] = useState(false)
 
   useEffect(() => {
     // Only a new press of the tab bar's + opens it, not coming back to the tab.
     if (addRequest.n !== seenAdd.current) {
       seenAdd.current = addRequest.n
-      setAdding(addRequest.mode)
+      if (addRequest.mode === "belonging") setSheet({ kind: "new" })
+      else setAdding(addRequest.mode)
     }
   }, [addRequest])
   useEffect(() => {
@@ -142,6 +162,55 @@ export default function Finance({
   if (route?.kind === "asset") {
     const a = assets.find((x) => x.id === route.id)
     if (a) return <AssetDetail asset={a} moves={moves} hidden={hidden} today={today} onBack={() => setRoute(null)} {...act} />
+  }
+  const things = {
+    belongings: act.belongings,
+    today,
+    hidden,
+    onAdd: (b: Belonging) => {
+      act.onAddBelonging(b)
+      // A collection made by hand ("Something else…") opens its page to add the pieces.
+      if (b.isCollection && sheet?.kind === "new-collection") setRoute({ kind: "collection", id: b.id, from: "collection" })
+    },
+    onUpdate: act.onUpdateBelonging,
+    onRemove: (id: string) => {
+      act.onRemoveBelonging(id)
+      if (route?.kind === "collection" && route.id === id) setRoute(route.from ? { kind: "things", group: route.from } : null)
+    },
+  }
+  const openBelonging = (b: Belonging, from?: BelongingGroup) => (b.isCollection ? setRoute({ kind: "collection", id: b.id, from }) : setSheet({ kind: "edit", id: b.id }))
+  const belongingSheets = (
+    <>
+      {sheet && <BelongingSheet key={JSON.stringify(sheet)} which={sheet} {...things} onClose={() => setSheet(null)} />}
+      {starting && (
+        <CollectionStartSheet
+          belongings={act.belongings}
+          today={today}
+          onAdd={act.onAddBelonging}
+          onOpen={(id) => (setStarting(false), setRoute({ kind: "collection", id, from: "collection" }))}
+          onCustom={() => (setStarting(false), setSheet({ kind: "new-collection" }))}
+          onClose={() => setStarting(false)}
+        />
+      )}
+    </>
+  )
+  if (route?.kind === "things")
+    return (
+      <SubPage title={groupInfo(route.group).title} onBack={() => setRoute(null)}>
+        <BelongingGroupBody group={route.group} {...things} onSheet={setSheet} onCollection={(id) => setRoute({ kind: "collection", id, from: route.group })} onStart={() => setStarting(true)} />
+        {belongingSheets}
+      </SubPage>
+    )
+  if (route?.kind === "collection") {
+    const c = act.belongings.find((b) => b.id === route.id)
+    const back = () => setRoute(route.from ? { kind: "things", group: route.from } : null)
+    if (c)
+      return (
+        <SubPage title={c.name} onBack={back}>
+          <CollectionBody collection={c} {...things} onSheet={setSheet} />
+          {belongingSheets}
+        </SubPage>
+      )
   }
   if (route?.kind === "family")
     return (
@@ -174,6 +243,10 @@ export default function Finance({
                   <Icon name="heart" size={20} />
                   For your family
                 </button>
+                <button type="button" role="menuitemcheckbox" aria-checked={act.countBelongings} onClick={() => (setMenu(false), act.onCountBelongings(!act.countBelongings))}>
+                  <Icon name={act.countBelongings ? "check" : "plus"} size={20} />
+                  {act.countBelongings ? "Counting belongings in Total Asset" : "Count belongings in Total Asset"}
+                </button>
               </div>
             )}
           </div>
@@ -204,14 +277,23 @@ export default function Finance({
             today={today}
             onAdd={() => setAdding("new")}
             onRoute={setRoute}
+            belongings={act.belongings}
+            countBelongings={act.countBelongings}
+            onAddBelonging={() => setSheet({ kind: "new" })}
             plans={act.depositPlans}
             onPlans={act.onDepositPlans}
             fallbackPlan={act.savingGoal || savingPlan(today.slice(0, 7), today, entries, 0, false).suggested}
           />
         )}
-        {view === "total" && <TotalAssets assets={assets} moves={moves} hidden={hidden} today={today} onOpen={(id) => setRoute({ kind: "asset", id })} {...act} />}
+        {view === "total" && (
+          <>
+            <TotalAssets assets={assets} moves={moves} hidden={hidden} today={today} onOpen={(id) => setRoute({ kind: "asset", id })} {...act} />
+            <BelongingsList belongings={act.belongings} today={today} hidden={hidden} counted={act.countBelongings} onOpen={(b) => openBelonging(b, groupOf(b))} />
+          </>
+        )}
         {view === "debt" && <Debt bills={bills} loans={loans} hidden={hidden} today={today} {...act} />}
       </div>
+      {belongingSheets}
       {adding === "new" && <AddAssetSheet goldPremium={act.goldPremium} onClose={() => setAdding(null)} onSave={act.onAddAsset} />}
       {adding === "note" && (
         <AssetImportSheet
@@ -250,7 +332,13 @@ function Overview({
   plans,
   onPlans,
   fallbackPlan,
+  belongings,
+  countBelongings,
+  onAddBelonging,
 }: {
+  belongings: Belonging[]
+  countBelongings: boolean
+  onAddBelonging: () => void
   moves: AssetMove[]
   plans: Record<string, number>
   onPlans: (p: Record<string, number>) => void
@@ -270,8 +358,13 @@ function Overview({
   const [range, setRange] = useState<Range>(6)
   const [picked, setPicked] = useState<string | null>(null)
   const [group, setGroup] = useState<AssetKind | null>(null)
+  // What you own that's hard to price, after the people: kept apart from Total Asset.
+  const thingsCards = (
+    <BelongingCards belongings={belongings} today={today} hidden={hidden} counted={countBelongings} onOpen={(g) => onRoute({ kind: "things", group: g })} onAdd={onAddBelonging} />
+  )
   if (!assets.length)
     return (
+      <>
       <div className="fin2-empty">
         <b>Nothing written down yet</b>
         <p>Add what you keep — cash, savings, gold, a fund — and this page adds it up. Nothing connects to your bank.</p>
@@ -280,6 +373,8 @@ function Overview({
           Add an asset
         </button>
       </div>
+      {thingsCards}
+      </>
     )
   const sh = shares(assets)
   const growth = worthGrowth(worth)
@@ -295,7 +390,7 @@ function Overview({
         <div className="fin2-total__head">
           <div>
             <p className={point ? "is-picked" : ""}>{point ? `Total Asset · ${monthTitle(point.month)}` : "Total Asset"}</p>
-            <AmountText value={point?.value ?? sh.total} hidden={hidden} />
+            <AmountText value={point?.value ?? sh.total + (countBelongings ? belongingsTotal(belongings, today) : 0)} hidden={hidden} />
             {point && putIn != null && !hidden && <span className="fin2-badge">Put in {compact(putIn)}</span>}
             {!point && growth != null && !hidden && (
               <span className="fin2-badge">
@@ -355,6 +450,7 @@ function Overview({
           <LifeCard tint="yourself" title="Yourself" amount={selfTotal} sub="Learning, moving and health" hidden={hidden} onClick={() => onRoute({ kind: "yourself" })} />
         </div>
       </div>
+      {thingsCards}
     </>
   )
 }

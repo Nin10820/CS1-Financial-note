@@ -5,6 +5,7 @@ import { SAVINGS_ID, guessAssetIcon, type Asset, type AssetKind, type AssetMove,
 import type { Appearance } from "./theme"
 import { price, type HoldingUnit } from "./market"
 import { today } from "./format"
+import type { Belonging } from "./belongings"
 
 /** One saved line. Lines saved together from one note share a `noteId`. */
 export type Entry = {
@@ -69,6 +70,8 @@ export type Prefs = {
   depositPlans?: Record<string, number>
   /** How much more gold costs here than the world price, in percent. */
   goldPremium?: number
+  /** Count Things you own in Total Asset (Finance › •••). Off by default: hard to sell fast. */
+  countBelongings?: boolean
 }
 
 type Saved = {
@@ -80,6 +83,8 @@ type Saved = {
   moves: AssetMove[]
   care: CareGift[]
   loans: FamilyLoan[]
+  /** Things you own: land, a watch, Lego… (kept apart from assets). */
+  belongings: Belonging[]
   /** Month-end net worth for the chart. Only sample data fills it today. */
   worth: WorthPoint[]
   prefs: Prefs
@@ -96,6 +101,7 @@ const blank = (): Saved => ({
   moves: [],
   care: [],
   loans: [],
+  belongings: [],
   worth: [],
   prefs: { hideOnOpen: false, hideAssets: false, joined: today() },
   sampleNotes: [],
@@ -115,6 +121,7 @@ function withoutSample(s: Saved): Saved {
     moves: keep(s.moves),
     care: keep(s.care),
     loans: keep(s.loans),
+    belongings: keep(s.belongings),
     worth: hadSample ? [] : s.worth,
     notes,
     sampleNotes: [],
@@ -187,6 +194,7 @@ function load(): Saved {
       moves: Array.isArray(p.moves) ? p.moves : [],
       care: Array.isArray(p.care) ? p.care : [],
       loans: Array.isArray(p.loans) ? p.loans : [],
+      belongings: Array.isArray(p.belongings) ? p.belongings : [],
       worth: Array.isArray(p.worth) ? p.worth : [],
       prefs: { ...b.prefs, ...(p.prefs ?? {}) },
       sampleNotes: Array.isArray(p.sampleNotes) ? p.sampleNotes : [],
@@ -407,6 +415,17 @@ export function useStore() {
   }, [])
   const addLoan = useCallback((loan: FamilyLoan) => setState((s) => ({ ...s, loans: [...s.loans, loan] })), [])
   const removeLoan = useCallback((id: string) => setState((s) => ({ ...s, loans: s.loans.filter((l) => l.id !== id) })), [])
+  const addBelonging = useCallback((b: Belonging) => setState((s) => ({ ...s, belongings: [...s.belongings, b] })), [])
+  const updateBelonging = useCallback(
+    (id: string, patch: Partial<Belonging>) =>
+      setState((s) => ({ ...s, belongings: s.belongings.map((b) => (b.id === id ? { ...b, ...patch } : b)) })),
+    [],
+  )
+  /** A collection goes with its pieces. */
+  const removeBelonging = useCallback(
+    (id: string) => setState((s) => ({ ...s, belongings: s.belongings.filter((b) => b.id !== id && b.parentId !== id) })),
+    [],
+  )
   /** Wipes everything on this device and starts clean. */
   const clearAll = useCallback(() => setState({ ...blank() }), [])
 
@@ -426,6 +445,9 @@ export function useStore() {
     undoPutAside,
     addLoan,
     removeLoan,
+    addBelonging,
+    updateBelonging,
+    removeBelonging,
     clearAll,
     addEntries,
     updateEntry,
