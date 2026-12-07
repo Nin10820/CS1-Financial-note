@@ -152,7 +152,24 @@ These were taken on 26 Nov 2026 on the iPhone 17 Simulator (iOS 27.2) with the m
 
 ### Not captured yet
 
-- Asset detail, with its history
-- Profile › Backup & restore. This screen is still uncommitted, and the Example set should not be used to show a backup folder.
-- Today (Monthly) and Due
-- Scan with a bank-balance photo
+All four screens are built. They only need screenshots.
+
+- **Asset detail,** with its History section (add, edit and delete a line).
+- **Profile › Backup & restore.** Built and committed. To show a backup folder, use the Empty set or a separate test folder, not the Example set.
+- **Today (Daily, Monthly, Yearly) and Due** (with Installments and Coming up). Today's header and rows changed on 2 Dec, after the shots above, so capture them from the current build.
+- **Scan from Finance with a bank-balance screenshot.** Opened from Finance, Scan reads words only and can pick a photo or screenshot already on the phone.
+
+---
+
+## Videos
+
+Short clips for the case study page, in `case-study-videos/`:
+
+| File | Shows |
+|---|---|
+| `financial-note-highlights.mp4` | Highlights of the whole app |
+| `01-finance.mp4` | Finance: the Total Asset line, the ring and the asset list |
+| `02-lego.mp4` | A Lego collection in Things you own |
+| `03-add-asset.mp4` | Adding an asset |
+| `04-debt.mp4` | Debt, instalments and family loans |
+| `report-flow.mp4` | The report flow, with a cursor |
