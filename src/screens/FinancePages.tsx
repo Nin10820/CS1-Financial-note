@@ -46,7 +46,7 @@ const SaveBtn = ({ onClick, disabled }: { onClick: () => void; disabled?: boolea
 )
 
 /** A full page inside a tab: back on the left, the title, an optional action on the right. */
-function SubPage({ title, onBack, right, children }: { title: string; onBack: () => void; right?: ReactNode; children: ReactNode }) {
+export function SubPage({ title, onBack, right, children }: { title: string; onBack: () => void; right?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])

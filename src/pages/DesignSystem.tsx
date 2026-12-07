@@ -28,7 +28,7 @@ const PALETTES: { group: string; items: { name: string; v: string }[] }[] = [
   { group: "Ô tài sản", items: swatch(["asset-gold", "asset-fund", "asset-bank", "asset-cash", "asset-lent", "asset-usd", "asset-stock", "asset-coin", "asset-piggy"]) },
   { group: "Chi tiêu (Analytics)", items: swatch(["kind-housing", "kind-health", "kind-education", "kind-technology", "kind-hobbies", "kind-shopping", "kind-travel", "kind-social", "kind-subscriptions", "need-worthwhile", "need-optional"]) },
   { group: "Biểu đồ & nợ", items: swatch(["chart-orange", "chart-blue", "chart-gold", "chart-teal", "debt-1", "debt-2", "debt-3", "debt-4", "debt-5", "debt-6"]) },
-  { group: "Người thân & bản thân", items: swatch(["life-family", "life-self", "loan-received", "self-learning", "self-moving", "self-health"]) },
+  { group: "Người thân & bản thân", items: swatch(["life-family", "life-self", "life-lasting", "life-everyday", "life-collection", "belonging", "loan-received", "self-learning", "self-moving", "self-health"]) },
 ]
 const TYPE = [
   [44, "Ngày và tháng ở đầu trang", "heading"],

@@ -709,6 +709,15 @@
   --life-self: var(--color-info-600);
   --life-family-bg: linear-gradient(135deg, #fdf2fa, #fce7f6);
   --life-self-bg: linear-gradient(135deg, #eff8ff, #d1e9ff);
+  /* Things you own, by what they are: holds value (amber), everyday things (teal), collections
+     (indigo on slate). Same as LifeTint in the iPhone app. */
+  --life-lasting: var(--color-warning-700);
+  --life-everyday: var(--color-teal-600);
+  --life-collection: var(--color-indigo-700);
+  --life-lasting-bg: linear-gradient(135deg, var(--color-warning-50), var(--color-warning-100));
+  --life-everyday-bg: linear-gradient(135deg, var(--color-teal-50), var(--color-teal-100));
+  --life-collection-bg: linear-gradient(135deg, var(--color-neutral-50), var(--color-neutral-200));
+  --belonging: var(--color-yellow-800);
   /* Soft green light at the top of Today and Due. */
   --page-glow: linear-gradient(180deg, var(--brand-100) 0%, var(--canvas) 100%);
   color-scheme: light;
@@ -802,5 +811,12 @@
   --life-self: var(--color-info-400);
   --life-family-bg: linear-gradient(135deg, #3d0f2e, #1e0a18);
   --life-self-bg: linear-gradient(135deg, #0b2545, #081526);
+  --life-lasting: var(--color-warning-400);
+  --life-everyday: var(--color-teal-400);
+  --life-collection: var(--color-indigo-300);
+  --life-lasting-bg: var(--color-warning-950);
+  --life-everyday-bg: var(--color-teal-950);
+  --life-collection-bg: linear-gradient(135deg, var(--color-neutral-800), var(--color-neutral-950));
+  --belonging: var(--color-yellow-600);
   color-scheme: dark;
 }
